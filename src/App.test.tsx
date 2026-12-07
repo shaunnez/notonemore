@@ -4,6 +4,9 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { App } from './App'
 import { links } from './links'
 
+// jsdom has no canvas, so the test gives the JPEG data.
+vi.mock('./edit/photo', () => ({ toJpegBase64: vi.fn().mockResolvedValue('SlBFRw==') }))
+
 beforeAll(() => {
   // jsdom has no scrolling.
   window.scrollTo = vi.fn()
@@ -225,6 +228,32 @@ describe('edit mode', () => {
       page: '/',
       changes: [{ before: 'Stronger together', after: 'Stronger as one' }],
     })
+  })
+
+  it('sends the photo that the client chose in place of a site photo', async () => {
+    localStorage.setItem('editPassword', 'kiwi')
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200 })
+    vi.stubGlobal('fetch', fetchMock)
+    renderAt('/')
+    const bar = within(screen.getByRole('region', { name: 'Edit mode' }))
+    const photo = document.querySelector('img[src="/images/voices-law.jpg"]') as HTMLImageElement
+
+    fireEvent.click(photo)
+    fireEvent.change(bar.getByLabelText('New photo'), {
+      target: { files: [new File(['photo'], 'gavel.png', { type: 'image/png' })] },
+    })
+    fireEvent.click(await bar.findByRole('button', { name: 'Send changes (1)' }))
+
+    expect((await bar.findByRole('status')).textContent).toMatch(/^Sent\./)
+    expect(photo.src).toBe('data:image/jpeg;base64,SlBFRw==')
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/edit/photo')
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+      password: 'kiwi',
+      path: '/images/voices-law.jpg',
+      data: 'SlBFRw==',
+    })
+    expect(bar.getByRole('button', { name: 'Send changes (0)' })).toBeTruthy()
   })
 
   it('does not follow a link while editing, and follows it while editing is paused', () => {

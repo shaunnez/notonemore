@@ -27,6 +27,13 @@
   outline: 2px dashed #f59e0b;
   outline-offset: 3px;
 }
+/* The line is inside a photo, because the hero photo fills its section. */
+.edit-mode img[data-edit-hover],
+.edit-mode img[data-edit-changed] {
+  cursor: pointer;
+  outline-width: 4px;
+  outline-offset: -6px;
+}
 .edit-mode [contenteditable] {
   outline: 3px solid #f59e0b;
   outline-offset: 3px;

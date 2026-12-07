@@ -90,6 +90,61 @@ describe('edit mode', () => {
     expect(github).not.toHaveBeenCalled()
   })
 
+  describe('photos', () => {
+    const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]).toString('base64')
+    const photo = { password: 'kiwi', path: '/images/voices-law.jpg', data: jpeg }
+
+    it('replaces a photo of the site with one commit to main', async () => {
+      const github = vi
+        .fn()
+        .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ sha: 'abc123' }) })
+        .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({}) })
+      const base = await start({ ...settings, fetch: github })
+
+      expect((await post(`${base}/api/edit/photo`, photo)).status).toBe(200)
+
+      const url = 'https://api.github.com/repos/shaunnez/notonemore/contents/public/images/voices-law.jpg'
+      expect(github.mock.calls[0][0]).toBe(`${url}?ref=main`)
+      const [putUrl, request] = github.mock.calls[1]
+      expect(putUrl).toBe(url)
+      expect(request.method).toBe('PUT')
+      expect(JSON.parse(request.body)).toEqual({
+        message: 'Replace the photo voices-law.jpg from edit mode',
+        content: jpeg,
+        sha: 'abc123',
+        branch: 'main',
+      })
+    })
+
+    it('refuses a wrong password, a path outside the photos, and a file that is not a JPEG', async () => {
+      const github = vi.fn()
+      const base = await start({ ...settings, fetch: github })
+      const notJpeg = Buffer.from('<svg onload="x">').toString('base64')
+      expect((await post(`${base}/api/edit/photo`, { ...photo, password: 'wrong' })).status).toBe(403)
+      expect((await post(`${base}/api/edit/photo`, { ...photo, path: '/images/../../server.js' })).status).toBe(400)
+      expect((await post(`${base}/api/edit/photo`, { ...photo, path: '/favicon.svg' })).status).toBe(400)
+      expect((await post(`${base}/api/edit/photo`, { ...photo, data: notJpeg })).status).toBe(400)
+      expect(github).not.toHaveBeenCalled()
+    })
+
+    it('refuses a photo that the site does not have', async () => {
+      const github = vi.fn().mockResolvedValue({ ok: false, status: 404 })
+      const base = await start({ ...settings, fetch: github })
+      expect((await post(`${base}/api/edit/photo`, { ...photo, path: '/images/new-photo.jpg' })).status).toBe(400)
+      expect(github).toHaveBeenCalledTimes(1)
+    })
+
+    it('tells the client if GitHub refuses the photo', async () => {
+      vi.spyOn(console, 'error').mockImplementation(() => {})
+      const github = vi
+        .fn()
+        .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ sha: 'abc123' }) })
+        .mockResolvedValueOnce({ ok: false, status: 403, text: async () => 'Resource not accessible' })
+      const base = await start({ ...settings, fetch: github })
+      expect((await post(`${base}/api/edit/photo`, photo)).status).toBe(502)
+    })
+  })
+
   it('tells the client if GitHub refuses the issue', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
     const github = vi.fn().mockResolvedValue({ ok: false, status: 401, text: async () => 'Bad credentials' })

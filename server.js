@@ -1,11 +1,13 @@
 // The web server of the site. It serves the built files in dist/ and takes the text changes from edit mode.
 //
-// Edit mode is temporary. It lets the client change text on the page before the site goes live.
-// Each batch of changes becomes a GitHub issue, and the site-update workflow publishes it.
+// Edit mode is temporary. It lets the client change text and photos on the page before the site goes live.
+// Each batch of text changes becomes a GitHub issue, and the site-update workflow publishes it.
+// A new photo replaces the file in public/images/ with one commit to main, and Railway deploys main.
 //
 // Environment variables (edit mode is off if one is not set):
 //   EDIT_PASSWORD        The password that the client types on /edit.
-//   GITHUB_ISSUE_TOKEN   A GitHub token that can create issues in the repository below.
+//   GITHUB_ISSUE_TOKEN   A GitHub token for the repository below, with "Issues: read and write" for text
+//                        changes and "Contents: read and write" for photos.
 import { timingSafeEqual } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
@@ -14,6 +16,11 @@ import { fileURLToPath } from 'node:url'
 
 const REPO = 'shaunnez/notonemore'
 const MAX_BODY_BYTES = 100_000
+const MAX_PHOTO_BYTES = 4_000_000
+// Base64 text is one third larger than the photo.
+const MAX_PHOTO_BODY_BYTES = 6_000_000
+// Edit mode replaces only a JPEG photo that is in public/images/ now.
+const PHOTO_PATH = /^\/images\/[\w-]+\.jpg$/
 const MAX_CHANGES = 50
 const MAX_TEXT_LENGTH = 2000
 
@@ -74,12 +81,12 @@ export function issueBody(page, changes) {
   ].join('\n\n')
 }
 
-async function readJson(request) {
+async function readJson(request, maxBytes) {
   let size = 0
   const chunks = []
   for await (const chunk of request) {
     size += chunk.length
-    if (size > MAX_BODY_BYTES) return null
+    if (size > maxBytes) return null
     chunks.push(chunk)
   }
   try {
@@ -102,15 +109,64 @@ function sendJson(response, status, body) {
 export function createHandler({ distDir, editPassword, githubToken, fetch: fetchFn = fetch }) {
   const root = resolve(distDir)
 
+  const githubHeaders = {
+    Authorization: `Bearer ${githubToken}`,
+    Accept: 'application/vnd.github+json',
+    'Content-Type': 'application/json',
+    'User-Agent': 'notonemore-edit-mode',
+  }
+
+  /** Replaces one photo in public/images/ with a commit to main. */
+  async function replacePhoto(response, body) {
+    const { path, data } = body
+    if (typeof path !== 'string' || !PHOTO_PATH.test(path) || typeof data !== 'string') {
+      return sendJson(response, 400, { error: 'The photo request is not valid.' })
+    }
+    const photo = Buffer.from(data, 'base64')
+    const isJpeg = photo.length > 3 && photo[0] === 0xff && photo[1] === 0xd8 && photo[2] === 0xff
+    if (!isJpeg || photo.length > MAX_PHOTO_BYTES) {
+      return sendJson(response, 400, { error: 'The photo must be a JPEG file of 4 MB or less.' })
+    }
+
+    const url = `https://api.github.com/repos/${REPO}/contents/public${path}`
+    const current = await fetchFn(`${url}?ref=main`, { headers: githubHeaders })
+    if (current.status === 404) return sendJson(response, 400, { error: 'This photo is not a photo of the site.' })
+    if (!current.ok) {
+      console.error(`GitHub refused to read the photo (HTTP ${current.status}). Check GITHUB_ISSUE_TOKEN.`, await current.text())
+      return sendJson(response, 502, { error: 'The photo was not saved. Tell the developer.' })
+    }
+    const { sha } = await current.json()
+
+    const saved = await fetchFn(url, {
+      method: 'PUT',
+      headers: githubHeaders,
+      body: JSON.stringify({
+        message: `Replace the photo ${path.slice('/images/'.length)} from edit mode`,
+        content: photo.toString('base64'),
+        sha,
+        branch: 'main',
+      }),
+    })
+    if (!saved.ok) {
+      console.error(
+        `GitHub refused the photo (HTTP ${saved.status}). GITHUB_ISSUE_TOKEN needs "Contents: read and write".`,
+        await saved.text(),
+      )
+      return sendJson(response, 502, { error: 'The photo was not saved. Tell the developer.' })
+    }
+    return sendJson(response, 200, { ok: true })
+  }
+
   async function handleApi(request, response, path) {
     if (request.method !== 'POST') return sendJson(response, 405, { error: 'Use POST.' })
     if (!editPassword || !githubToken) return sendJson(response, 503, { error: 'Edit mode is not set up.' })
 
-    const body = await readJson(request)
+    const body = await readJson(request, path === '/api/edit/photo' ? MAX_PHOTO_BODY_BYTES : MAX_BODY_BYTES)
     if (!body) return sendJson(response, 400, { error: 'The request is not valid.' })
     if (!passwordIsCorrect(body.password, editPassword)) return sendJson(response, 403, { error: 'The password is not correct.' })
 
     if (path === '/api/edit/check') return sendJson(response, 200, { ok: true })
+    if (path === '/api/edit/photo') return replacePhoto(response, body)
 
     const changes = readChanges(body)
     if (!changes) return sendJson(response, 400, { error: 'The list of changes is not valid.' })
@@ -118,12 +174,7 @@ export function createHandler({ distDir, editPassword, githubToken, fetch: fetch
 
     const github = await fetchFn(`https://api.github.com/repos/${REPO}/issues`, {
       method: 'POST',
-      headers: {
-        Authorization: `Bearer ${githubToken}`,
-        Accept: 'application/vnd.github+json',
-        'Content-Type': 'application/json',
-        'User-Agent': 'notonemore-edit-mode',
-      },
+      headers: githubHeaders,
       body: JSON.stringify({
         title: `Text changes from edit mode (${changes.length})`,
         body: issueBody(page, changes),
@@ -159,7 +210,9 @@ export function createHandler({ distDir, editPassword, githubToken, fetch: fetch
     try {
       const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname)
       if (path.startsWith('/api/')) {
-        if (path === '/api/edit/check' || path === '/api/edit/changes') return await handleApi(request, response, path)
+        if (['/api/edit/check', '/api/edit/changes', '/api/edit/photo'].includes(path)) {
+          return await handleApi(request, response, path)
+        }
         return sendJson(response, 404, { error: 'Not found.' })
       }
       if (request.method !== 'GET' && request.method !== 'HEAD') return sendJson(response, 405, { error: 'Use GET.' })

@@ -28,19 +28,19 @@ Set these in `src/links.ts`: the petition, the Facebook page, the "her story" pa
 
 ## Edit mode (temporary)
 
-Edit mode lets the client change text on the page before the site goes live.
+Edit mode lets the client change text and replace photos on the page before the site goes live.
 
 1. The client opens `/edit` and types the edit password.
-2. On the home page, the client selects text and changes it. A link or a button does not act while edit mode is on.
-3. The client selects "Send changes". The server (`server.js`) makes one GitHub issue from the changes.
-4. The site-update workflow below publishes the changes in about 5 minutes.
+2. On the home page, the client selects text and changes it, or selects a photo and chooses a new file. A link or a button does not act while edit mode is on.
+3. The client selects "Send changes". The server (`server.js`) makes one GitHub issue from the text changes. It puts each new photo in `public/images/` with a commit to `main`.
+4. The site-update workflow below publishes the text changes in about 5 minutes. Railway deploys each photo commit.
 
 Setup: set these two variables on the Railway service. Edit mode is off if one is not set.
 
 - `EDIT_PASSWORD`: the password that the client types.
-- `GITHUB_ISSUE_TOKEN`: a fine-grained GitHub token of a person in `ISSUE_AGENT_USERS`, with "Issues: read and write" on this repository only.
+- `GITHUB_ISSUE_TOKEN`: a fine-grained GitHub token of a person in `ISSUE_AGENT_USERS`, with "Issues: read and write" (text) and "Contents: read and write" (photos) on this repository only.
 
-Limits: edit mode changes text only. It does not change text in the pop-up windows.
+Limits: edit mode does not change text in the pop-up windows. A new photo replaces a JPEG photo that the site has now. The browser changes the new photo to a JPEG of 2000 px wide or less. Update `public/images/CREDITS.md` by hand.
 
 To remove edit mode: delete `src/edit/`, the `/edit` route and `<EditMode />` in `src/App.tsx`, the edit styles in `src/index.css`, the `/api/edit/` code in `server.js`, and the two Railway variables.
 

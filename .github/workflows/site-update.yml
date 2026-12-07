@@ -110,6 +110,8 @@ jobs:
           npm test
           npm run build
           git commit --quiet -m "Site update from issue #$ISSUE_NUMBER"
+          # Edit mode can commit a new photo to main while this job runs.
+          git pull --rebase --quiet origin main
           git push origin HEAD:main
           # Railway does not deploy a push from github-actions[bot] without approval. Deploy the checked files directly.
           npx --yes @railway/cli@5.77.2 up --ci --service web
