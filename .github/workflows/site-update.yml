@@ -1,15 +1,13 @@
 name: Site update from an issue
 
 # An approved person writes a GitHub issue. Claude makes the change. This workflow
-# checks the change, pushes it to main, and deploys it to Railway.
+# checks the change and pushes it to main. Railway deploys main.
 #
 # Setup:
 #   1. Repository secret CLAUDE_CODE_OAUTH_TOKEN. Run `claude setup-token` to make it.
 #      Claude then runs on that person's Claude subscription. No API key is used.
 #   2. Repository variable ISSUE_AGENT_USERS: a JSON list of GitHub logins, e.g. ["shaunnez"].
 #      Only issues and comments from these people start the agent.
-#   3. Repository secret RAILWAY_TOKEN: a Railway project token for the production environment.
-#      Railway holds a push from github-actions[bot] for approval, so the workflow deploys with this token.
 
 on:
   issues:
@@ -86,9 +84,7 @@ jobs:
             --max-turns 40
             --allowedTools "Read,Edit,Write,Glob,Grep,Bash(npm test),Bash(npm run build),Bash(npm run lint),Bash(cp:*)"
 
-      - name: Check, push to main, deploy, and answer the issue
-        env:
-          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+      - name: Check, push to main, and answer the issue
         run: |
           set -euo pipefail
           summary="The site agent finished, but it wrote no summary."
@@ -113,11 +109,11 @@ jobs:
           # Edit mode can commit a new photo to main while this job runs.
           git pull --rebase --quiet origin main
           git push origin HEAD:main
-          # Railway does not deploy a push from github-actions[bot] without approval. Deploy the checked files directly.
-          npx --yes @railway/cli@5.77.2 up --ci --service web
+          # Railway deploys main after the push. Do not use "railway up" here: it built a static site
+          # with no server.js, and the live site returned 404 on every page.
           gh issue comment "$ISSUE_NUMBER" --body "$summary
 
-          The change is published on the live site."
+          Railway now publishes the change. The live site shows it in about 2 minutes."
           gh issue close "$ISSUE_NUMBER"
 
       - name: Tell the owner if the update failed

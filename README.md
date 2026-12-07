@@ -50,13 +50,12 @@ To remove edit mode: delete `src/edit/`, the `/edit` route and `<EditMode />` in
 
 1. The person opens an issue and writes the change. Images can be attached.
 2. Claude (Opus 5.5) edits the site files.
-3. The workflow runs the checks, pushes to `main`, deploys to Railway, comments on the issue and closes it.
+3. The workflow runs the checks, pushes to `main`, comments on the issue and closes it. Railway deploys `main`.
 
 Setup:
 
 1. Run `claude setup-token`. Add the token as the repository secret `CLAUDE_CODE_OAUTH_TOKEN`. Claude then runs on that Claude subscription, not on API credits.
 2. Set the repository variable `ISSUE_AGENT_USERS` to a JSON list of GitHub logins, for example `["shaunnez"]`.
-3. Make a Railway project token for the production environment. Add it as the repository secret `RAILWAY_TOKEN`. Railway holds a push from `github-actions[bot]` for approval, so the workflow deploys with this token.
 
 Safety limits:
 
