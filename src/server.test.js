@@ -81,6 +81,27 @@ describe('edit mode', () => {
     expect(issue.body).toContain('```text\nStronger as one\n```')
   })
 
+  it('makes one GitHub issue from a change that the client describes', async () => {
+    const github = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ number: 8 }) })
+    const base = await start({ ...settings, fetch: github })
+
+    const response = await post(`${base}/api/edit/request`, { password: 'kiwi', page: '/', text: ' Make the hero photo brighter. ' })
+    expect(await response.json()).toEqual({ ok: true, issue: 8 })
+
+    const issue = JSON.parse(github.mock.calls[0][1].body)
+    expect(issue.title).toBe('Change request from edit mode')
+    expect(issue.body).toContain('```text\nMake the hero photo brighter.\n```')
+  })
+
+  it('makes no issue for a request with a wrong password, no text or too much text', async () => {
+    const github = vi.fn()
+    const base = await start({ ...settings, fetch: github })
+    expect((await post(`${base}/api/edit/request`, { password: 'wrong', text: 'Hello' })).status).toBe(403)
+    expect((await post(`${base}/api/edit/request`, { password: 'kiwi', text: '  ' })).status).toBe(400)
+    expect((await post(`${base}/api/edit/request`, { password: 'kiwi', text: 'a'.repeat(5001) })).status).toBe(400)
+    expect(github).not.toHaveBeenCalled()
+  })
+
   it('makes no issue for a wrong password or a list that is not valid', async () => {
     const github = vi.fn()
     const base = await start({ ...settings, fetch: github })

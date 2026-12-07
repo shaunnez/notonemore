@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ChangeEvent } from 'react'
+import { DescribeChanges } from './DescribeChanges'
 import { forgetEditPassword, savedEditPassword, subscribeToEditPassword } from './editPassword'
 import { bestPhotoSize, toJpeg } from './photo'
 
 // Edit mode is temporary. It lets the client change text and photos on the page before the site goes live.
 // The server (server.js) makes a GitHub issue from the text changes, and the site-update workflow publishes it.
+// The client can also describe a change in words. That becomes a GitHub issue too.
 // The server puts each new photo in public/images/ in place of the old photo.
 
 type Change = { before: string; after: string }
@@ -75,6 +77,7 @@ function EditBar({ password, onExit }: { password: string; onExit: () => void })
   const [photoNote, setPhotoNote] = useState('')
   const [changes, setChanges] = useState<Change[]>([])
   const [paused, setPaused] = useState(false)
+  const [describing, setDescribing] = useState(false)
   const [status, setStatus] = useState<Status>('idle')
 
   // While edit mode is on, a click on text edits the text and a click on a photo replaces the photo.
@@ -279,10 +282,24 @@ function EditBar({ password, onExit }: { password: string; onExit: () => void })
         <button type="button" onClick={() => setPaused(!paused)} className={`${button} border border-white/60`}>
           {paused ? 'Continue editing' : 'Pause editing'}
         </button>
+        <button type="button" onClick={() => setDescribing(true)} className={`${button} border border-white/60`}>
+          Describe changes
+        </button>
         <button type="button" onClick={onExit} className={`${button} border border-white/60`}>
           Leave edit mode
         </button>
       </div>
+      {describing && (
+        <DescribeChanges
+          password={password}
+          onClose={() => setDescribing(false)}
+          onSent={() => {
+            setDescribing(false)
+            setStatus('sent')
+          }}
+          onWrongPassword={onExit}
+        />
+      )}
     </div>
   )
 }

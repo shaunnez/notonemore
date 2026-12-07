@@ -34,6 +34,7 @@ Edit mode lets the client change text and replace photos on the page before the 
 2. On the home page, the client selects text and changes it, or selects a photo and chooses a new file. A link or a button does not act while edit mode is on.
 3. The client selects "Send changes". The server (`server.js`) makes one GitHub issue from the text changes. It puts each new photo in `public/images/` with a commit to `main`.
 4. The site-update workflow below publishes the text changes in about 5 minutes. Railway deploys each photo commit.
+5. The client can also select "Describe changes" and write what to change. The server makes one GitHub issue from the words, and the workflow makes the change.
 
 Setup: set these two variables on the Railway service. Edit mode is off if one is not set.
 

@@ -38,6 +38,7 @@ The top part of the home page (hero, kaupapa, the three cards, "Different voices
 - Do not use a photo that shows the face of a child.
 - Do not add a dependency for a content change.
 - An issue with the title "Text changes from edit mode" lists pairs of text: the text to find and the new text. Find each text in `src/` (start with `src/designs/shared/copy.ts`) and replace it. A line break in the text to find can be a `<br />` in the code. Change text only.
+- An issue with the title "Change request from edit mode" has a request that the client wrote in their own words. Make the change if it is a change to the website content or layout, and obey the other rules in this file.
 - `server.js` and `src/edit/` are the temporary edit mode. Do not change them for a content request.
 
 ## Checks

@@ -233,6 +233,29 @@ describe('edit mode', () => {
     })
   })
 
+  it('sends a change that the client describes in words', async () => {
+    localStorage.setItem('editPassword', 'kiwi')
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200 })
+    vi.stubGlobal('fetch', fetchMock)
+    renderAt('/')
+    const bar = within(screen.getByRole('region', { name: 'Edit mode' }))
+
+    fireEvent.click(bar.getByRole('button', { name: 'Describe changes' }))
+    const send = bar.getByRole('button', { name: 'Send request', hidden: true }) as HTMLButtonElement
+    expect(send.disabled).toBe(true)
+    fireEvent.change(bar.getByLabelText(/Write what to change/), { target: { value: 'Make the hero photo brighter.' } })
+    fireEvent.click(send)
+
+    expect((await bar.findByRole('status')).textContent).toMatch(/^Sent\./)
+    expect(bar.queryByLabelText(/Write what to change/)).toBeNull()
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/edit/request')
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+      password: 'kiwi',
+      page: '/',
+      text: 'Make the hero photo brighter.',
+    })
+  })
+
   it('sends the photo that the client chose in place of a site photo', async () => {
     localStorage.setItem('editPassword', 'kiwi')
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200 })
