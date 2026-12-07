@@ -1,0 +1,34 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Designs 1 and 3 */
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-sans: 'Barlow Semi Condensed', system-ui, sans-serif;
+  --color-ink: #1c2f3a;
+  --color-ink-deep: #14232c;
+  --color-crimson: #9e2a3a;
+  --color-crimson-dark: #84202f;
+  --color-cream: #f4f0e9;
+
+  /* Design 2 */
+  --font-lora: 'Lora', Georgia, serif;
+  --font-script: 'Kaushan Script', cursive;
+  --font-marker: 'Permanent Marker', cursive;
+  --color-forest: #1f4a43;
+  --color-forest-deep: #173832;
+  --color-clay: #c4623c;
+  --color-clay-dark: #a84f2d;
+  --color-parchment: #f9f3e7;
+  --color-sage: #d3d8bd;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Menu links scroll to an element id. This keeps the target clear of the sticky header. */
+[id] {
+  scroll-margin-top: 6.5rem;
+}
