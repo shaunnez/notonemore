@@ -170,3 +170,71 @@ it.each(['/design-1', '/design-2', '/design-3'])('sends the old preview link %s 
   renderAt(path)
   expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/^We march/)
 })
+
+describe('edit mode', () => {
+  afterEach(() => localStorage.clear())
+
+  it('is off for a visitor who did not enter the edit password', () => {
+    renderAt('/')
+    expect(screen.queryByRole('region', { name: 'Edit mode' })).toBeNull()
+    fireEvent.click(screen.getByRole('heading', { level: 1 }))
+    expect(screen.getByRole('heading', { level: 1 }).hasAttribute('contenteditable')).toBe(false)
+  })
+
+  it('starts after the server accepts the password', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200 })
+    vi.stubGlobal('fetch', fetchMock)
+    renderAt('/edit')
+    fireEvent.change(screen.getByLabelText('Edit password'), { target: { value: 'kiwi' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Start editing' }))
+
+    expect(await screen.findByRole('region', { name: 'Edit mode' })).toBeTruthy()
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/edit/check')
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ password: 'kiwi' })
+  })
+
+  it('does not start if the password is not correct', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 403 }))
+    renderAt('/edit')
+    fireEvent.change(screen.getByLabelText('Edit password'), { target: { value: 'wrong' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Start editing' }))
+
+    expect((await screen.findByRole('alert')).textContent).toBe('The password is not correct.')
+    expect(localStorage.getItem('editPassword')).toBeNull()
+  })
+
+  it('sends the text that the client changed', async () => {
+    localStorage.setItem('editPassword', 'kiwi')
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200 })
+    vi.stubGlobal('fetch', fetchMock)
+    renderAt('/')
+    const bar = within(screen.getByRole('region', { name: 'Edit mode' }))
+    expect((bar.getByRole('button', { name: 'Send changes (0)' }) as HTMLButtonElement).disabled).toBe(true)
+
+    const pillar = screen.getByText('Stronger together')
+    fireEvent.click(pillar)
+    expect(pillar.getAttribute('contenteditable')).toBe('plaintext-only')
+    pillar.textContent = 'Stronger as one'
+    fireEvent.focusOut(pillar)
+
+    fireEvent.click(await bar.findByRole('button', { name: 'Send changes (1)' }))
+    expect((await bar.findByRole('status')).textContent).toMatch(/^Sent\./)
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/edit/changes')
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+      password: 'kiwi',
+      page: '/',
+      changes: [{ before: 'Stronger together', after: 'Stronger as one' }],
+    })
+  })
+
+  it('does not follow a link while editing, and follows it while editing is paused', () => {
+    localStorage.setItem('editPassword', 'kiwi')
+    renderAt('/')
+    fireEvent.click(screen.getByRole('button', { name: /Partner With Us/ }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Pause editing' }))
+    fireEvent.click(screen.getByRole('button', { name: /Partner With Us/ }))
+    expect(screen.getByRole('dialog', { name: 'Get involved' })).toBeTruthy()
+  })
+})

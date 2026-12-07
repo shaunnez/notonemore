@@ -20,3 +20,18 @@
 [id] {
   scroll-margin-top: 6.5rem;
 }
+
+/* Edit mode (temporary). The dashed line shows the text that a click edits. */
+.edit-mode [data-edit-hover] {
+  cursor: text;
+  outline: 2px dashed #f59e0b;
+  outline-offset: 3px;
+}
+.edit-mode [contenteditable] {
+  outline: 3px solid #f59e0b;
+  outline-offset: 3px;
+}
+.edit-mode [data-edit-changed] {
+  outline: 2px solid #16a34a;
+  outline-offset: 3px;
+}

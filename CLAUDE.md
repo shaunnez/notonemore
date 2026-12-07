@@ -37,6 +37,8 @@ The top part of the home page (hero, kaupapa, the three cards, "Different voices
 - Do not add a donate button, a donate link or a donate page. The client does not want one.
 - Do not use a photo that shows the face of a child.
 - Do not add a dependency for a content change.
+- An issue with the title "Text changes from edit mode" lists pairs of text: the text to find and the new text. Find each text in `src/` (start with `src/designs/shared/copy.ts`) and replace it. A line break in the text to find can be a `<br />` in the code. Change text only.
+- `server.js` and `src/edit/` are the temporary edit mode. Do not change them for a content request.
 
 ## Checks
 

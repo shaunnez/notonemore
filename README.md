@@ -2,7 +2,7 @@
 
 The website of Not 1 More, a movement for child safety in Aotearoa New Zealand.
 
-React, TypeScript, Vite, Tailwind CSS 4 and React Router. Railway deploys the `main` branch.
+React, TypeScript, Vite, Tailwind CSS 4 and React Router. Railway deploys the `main` branch and runs `npm start` (`server.js`, a small Node server with no dependencies).
 
 ## Run it
 
@@ -25,6 +25,24 @@ Checks: `npm run lint`, `npm test`, `npm run build`.
 ## Links that are not set
 
 Set these in `src/links.ts`: the petition, the Facebook page, the "her story" page and the Web3Forms key. A link that is empty shows "Link coming soon". Without the Web3Forms key, the "Get Involved" form cannot send.
+
+## Edit mode (temporary)
+
+Edit mode lets the client change text on the page before the site goes live.
+
+1. The client opens `/edit` and types the edit password.
+2. On the home page, the client selects text and changes it. A link or a button does not act while edit mode is on.
+3. The client selects "Send changes". The server (`server.js`) makes one GitHub issue from the changes.
+4. The site-update workflow below publishes the changes in about 5 minutes.
+
+Setup: set these two variables on the Railway service. Edit mode is off if one is not set.
+
+- `EDIT_PASSWORD`: the password that the client types.
+- `GITHUB_ISSUE_TOKEN`: a fine-grained GitHub token of a person in `ISSUE_AGENT_USERS`, with "Issues: read and write" on this repository only.
+
+Limits: edit mode changes text only. It does not change text in the pop-up windows.
+
+To remove edit mode: delete `src/edit/`, the `/edit` route and `<EditMode />` in `src/App.tsx`, the edit styles in `src/index.css`, the `/api/edit/` code in `server.js`, and the two Railway variables.
 
 ## Site updates from GitHub issues
 
