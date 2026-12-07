@@ -20,7 +20,7 @@ export const noFlags = {
 
 export const story = {
   title: 'This all started with one little girl.',
-  text: 'NOT1MORE began because of one little girl. Her courage showed us what is possible and united people across Aotearoa to demand change.',
+  text: 'NOT1MORE began because of one little girl. Her courage showed us what is possible and united people across Aotearoa to demand change :)',
   button: 'Read Her Story',
 }
 
