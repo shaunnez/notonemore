@@ -58,26 +58,29 @@ export function ContactModal({ topic, theme, onClose }: Props) {
       <p className="mt-2 text-lg leading-snug">Tell us how you want to help. We reply by email.</p>
 
       <form onSubmit={handleSubmit}>
-        <label className={label}>
-          How do you want to help?
-          <select name="topic" defaultValue={topic} className={field}>
-            {contactTopics.map((option) => (
-              <option key={option}>{option}</option>
-            ))}
-          </select>
-        </label>
-        <label className={label}>
-          Your name
-          <input name="name" required autoComplete="name" className={field} />
-        </label>
-        <label className={label}>
-          Your email
-          <input name="email" type="email" required autoComplete="email" className={field} />
-        </label>
-        <label className={label}>
-          Your phone number (optional)
-          <input name="phone" type="tel" autoComplete="tel" className={field} />
-        </label>
+        {/* Two columns on wider screens, one column on phones. */}
+        <div className="grid gap-x-6 sm:grid-cols-2">
+          <label className={label}>
+            How do you want to help?
+            <select name="topic" defaultValue={topic} className={field}>
+              {contactTopics.map((option) => (
+                <option key={option}>{option}</option>
+              ))}
+            </select>
+          </label>
+          <label className={label}>
+            Your name
+            <input name="name" required autoComplete="name" className={field} />
+          </label>
+          <label className={label}>
+            Your email
+            <input name="email" type="email" required autoComplete="email" className={field} />
+          </label>
+          <label className={label}>
+            Your phone number (optional)
+            <input name="phone" type="tel" autoComplete="tel" className={field} />
+          </label>
+        </div>
         <label className={label}>
           A little about you
           <textarea

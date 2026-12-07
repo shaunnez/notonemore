@@ -31,7 +31,7 @@ export function Modal({ title, onClose, panelClass, headingClass, children }: Pr
         // The dialog element itself is only hit by a click on the dark area around the panel.
         if (event.target === ref.current) onClose()
       }}
-      className={`m-auto max-h-[calc(100dvh-2rem)] w-[min(36rem,calc(100vw-2rem))] overflow-y-auto shadow-2xl backdrop:bg-black/60 ${panelClass}`}
+      className={`m-auto max-h-[calc(100dvh-2rem)] w-[min(48rem,calc(100vw-2rem))] overflow-y-auto shadow-2xl backdrop:bg-black/60 ${panelClass}`}
     >
       <div className="p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4">
