@@ -4,7 +4,8 @@ name: Site update from an issue
 # checks the change, pushes it to main, and Railway deploys main.
 #
 # Setup:
-#   1. Repository secret ANTHROPIC_API_KEY.
+#   1. Repository secret CLAUDE_CODE_OAUTH_TOKEN. Run `claude setup-token` to make it.
+#      Claude then runs on that person's Claude subscription. No API key is used.
 #   2. Repository variable ISSUE_AGENT_USERS: a JSON list of GitHub logins, e.g. ["shaunnez"].
 #      Only issues and comments from these people start the agent.
 
@@ -57,7 +58,7 @@ jobs:
       - name: Make the change with Claude
         uses: anthropics/claude-code-action@v1
         with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           allowed_non_write_users: ${{ join(fromJSON(vars.ISSUE_AGENT_USERS), ',') }}
           prompt: |

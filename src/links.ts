@@ -9,6 +9,9 @@ export const links = {
   petition: '',
   /** The main (national) Facebook page. */
   facebook: '',
-  /** Contact email address, without "mailto:". */
-  contactEmail: '',
+  /**
+   * Web3Forms access key. The "Get Involved" form emails each message to the address that owns the key.
+   * Make a key at https://web3forms.com. The key is safe in public code.
+   */
+  web3formsKey: '',
 }

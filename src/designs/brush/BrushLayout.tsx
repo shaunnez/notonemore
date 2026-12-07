@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ExternalLink } from '../../components/ExternalLink'
 import { PreviewBar } from '../../components/PreviewBar'
+import { QuickExit } from '../../components/QuickExit'
 import { SectionLink } from '../../components/SectionLink'
 import { useSite } from '../../site'
 import { BrushHeader } from './BrushHeader'
@@ -60,6 +61,7 @@ export function BrushLayout({ children }: { children: ReactNode }) {
       <BrushHeader />
       <main>{children}</main>
       <BrushFooter />
+      <QuickExit />
     </div>
   )
 }

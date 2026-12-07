@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { PreviewBar } from '../../components/PreviewBar'
+import { QuickExit } from '../../components/QuickExit'
 import { Footer } from './Footer'
 import { Header } from './Header'
 
@@ -15,6 +16,7 @@ export function ClassicLayout({ variant, children }: Props) {
       <Header showFern={variant === 'fern'} />
       <main>{children}</main>
       <Footer />
+      <QuickExit />
     </div>
   )
 }

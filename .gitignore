@@ -23,5 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 
+# Git worktrees of Claude Code sessions
+.claude/worktrees
+
 # Working files of the site agent (.github/workflows/site-update.yml)
 .issue

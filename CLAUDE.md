@@ -16,10 +16,13 @@ If a request does not name a design, apply the change to all designs that show t
 
 | Content | File |
 | --- | --- |
-| Facebook, petition, Stripe, Volley and contact links | `src/links.ts` |
+| Facebook, petition, Stripe and Volley links, and the Web3Forms key | `src/links.ts` |
 | March date and meeting point, region pages | `src/regions.ts` |
 | Text that all designs share (hero, kaupapa, why, wants, march, donate) | `src/designs/shared/copy.ts` |
 | "Get Involved" cards | `src/designs/shared/getInvolved.ts` |
+| "Get Involved" form (opens from a card) | `src/designs/shared/ContactModal.tsx` |
+| "Spread the Word" window and its message | `src/designs/shared/ShareModal.tsx`, `shareIntro` in `copy.ts` |
+| Quick exit button | `src/components/QuickExit.tsx` |
 | Helpline names and phone numbers | `src/designs/shared/helplines.ts` |
 | Menu of designs 1 and 3 | `src/designs/classic/nav.ts` |
 | Menu of design 2 | `src/designs/brush/nav.ts` |

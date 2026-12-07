@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { ArrowRight, CalendarDays, MapPin, Shirt } from 'lucide-react'
 import { ExternalLink } from '../../../components/ExternalLink'
 import { Fern } from '../../../components/Fern'
@@ -6,11 +7,21 @@ import { useSite } from '../../../site'
 import { marchIntro, onTheDay } from '../../shared/copy'
 import { CardLink } from '../../shared/CardLink'
 import { foundingSupporter, involveCards } from '../../shared/getInvolved'
+import { InvolveModals } from '../../shared/InvolveModals'
+import type { InvolveModal, ModalTheme } from '../../shared/modalTypes'
 import { BrushHeading } from '../BrushHeading'
 import { Spark } from '../Sketch'
 
+const modalTheme: ModalTheme = {
+  panel: 'rounded-2xl bg-parchment text-forest-deep',
+  heading: '',
+  button: 'rounded-full bg-clay font-semibold text-parchment hover:bg-clay-dark',
+  field: 'rounded-xl border-2 border-forest/20 bg-white/70',
+}
+
 export function TakeAction() {
   const { region } = useSite()
+  const [modal, setModal] = useState<InvolveModal | null>(null)
   return (
     <section id="take-action" className="mx-auto max-w-7xl px-6 py-16">
       <div className="grid gap-8 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-14">
@@ -21,26 +32,27 @@ export function TakeAction() {
       </div>
 
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {involveCards.map(({ title, text, icon: Icon, action }) => (
+        {involveCards.map((card) => (
           <CardLink
-            key={title}
-            action={action}
+            key={card.title}
+            card={card}
+            onOpen={setModal}
             className="group flex flex-col rounded-2xl border-2 border-forest/15 bg-white/50 p-5 hover:border-clay"
           >
             <div className="flex items-start gap-3">
               <span className="relative shrink-0">
-                <Icon className="h-12 w-12 text-forest-deep" strokeWidth={1.25} aria-hidden="true" />
+                <card.icon className="h-12 w-12 text-forest-deep" strokeWidth={1.25} aria-hidden="true" />
                 <Spark className="absolute -top-3 -right-3 h-5 w-5 -scale-x-100 text-clay" />
               </span>
               <h3
                 className={`border-b-2 border-clay/50 pb-1 text-2xl leading-tight font-bold text-forest-deep ${
-                  action === 'donate' ? 'rounded bg-clay/20 px-2' : ''
+                  card.action === 'donate' ? 'rounded bg-clay/20 px-2' : ''
                 }`}
               >
-                {title}
+                {card.title}
               </h3>
             </div>
-            <p className="mt-4 grow text-lg leading-snug">{text}</p>
+            <p className="mt-4 grow text-lg leading-snug">{card.text}</p>
             <ArrowRight
               className="mt-3 h-8 w-8 self-end rounded-full border-2 border-clay p-1 text-clay group-hover:bg-clay group-hover:text-parchment"
               aria-hidden="true"
@@ -55,13 +67,16 @@ export function TakeAction() {
           {foundingSupporter.title}
         </h3>
         <p className="grow border-forest/30 text-lg leading-snug lg:border-l-2 lg:pl-8">{foundingSupporter.text}</p>
-        <ExternalLink
-          href={links.contactEmail ? `mailto:${links.contactEmail}` : ''}
-          className="flex shrink-0 items-center gap-2 self-start rounded-full bg-clay px-6 py-3 text-lg font-semibold text-parchment hover:bg-clay-dark lg:self-center"
+        <button
+          type="button"
+          onClick={() => setModal({ kind: 'contact', topic: foundingSupporter.title })}
+          className="flex shrink-0 cursor-pointer items-center gap-2 self-start rounded-full bg-clay px-6 py-3 text-lg font-semibold text-parchment hover:bg-clay-dark lg:self-center"
         >
           Find Out More <ArrowRight className="h-5 w-5" aria-hidden="true" />
-        </ExternalLink>
+        </button>
       </div>
+
+      <InvolveModals open={modal} theme={modalTheme} onClose={() => setModal(null)} />
 
       <div id="march" className="mt-14 grid gap-8 rounded-2xl border-2 border-forest/15 bg-white/50 p-8 lg:grid-cols-2">
         <div>

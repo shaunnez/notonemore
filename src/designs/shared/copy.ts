@@ -61,6 +61,10 @@ export const onTheDay = [
   'Follow the directions of the march marshals.',
 ]
 
+/** The ready-made message in the "Spread the Word" window. The march date and the page link are added to it. */
+export const shareIntro =
+  'I stand with Not 1 More, a peaceful movement for the safety of every child in Aotearoa New Zealand.'
+
 export const donateIntro = 'Your gift helps to pay for the march, our resources and our advocacy for safer children.'
 
 export const donateOptions = [

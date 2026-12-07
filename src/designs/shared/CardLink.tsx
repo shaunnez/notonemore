@@ -1,26 +1,31 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { ExternalLink } from '../../components/ExternalLink'
-import { links } from '../../links'
 import { useSite } from '../../site'
-import type { Action } from './getInvolved'
+import type { InvolveCard } from './getInvolved'
+import type { InvolveModal } from './modalTypes'
 
-type CardLinkProps = { action: Action; className?: string; children: ReactNode }
+type Props = {
+  card: InvolveCard
+  className?: string
+  /** Opens the contact form or the share window. */
+  onOpen: (modal: InvolveModal) => void
+  children: ReactNode
+}
 
-/** Wraps a card in the correct link for its action. */
-export function CardLink({ action, className, children }: CardLinkProps) {
-  const { donate, region } = useSite()
-  if (action === 'donate') {
+/** Makes a card do its action: go to the donate page, open the contact form, or open the share window. */
+export function CardLink({ card, className, onOpen, children }: Props) {
+  const { donate } = useSite()
+  if (card.action === 'donate') {
     return (
       <Link to={donate} className={className}>
         {children}
       </Link>
     )
   }
-  const contact = links.contactEmail ? `mailto:${links.contactEmail}` : ''
+  const modal: InvolveModal = card.action === 'share' ? { kind: 'share' } : { kind: 'contact', topic: card.title }
   return (
-    <ExternalLink href={action === 'share' ? region.facebookUrl : contact} className={className}>
+    <button type="button" className={`${className} cursor-pointer text-left`} onClick={() => onOpen(modal)}>
       {children}
-    </ExternalLink>
+    </button>
   )
 }

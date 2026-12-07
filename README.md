@@ -26,7 +26,7 @@ Checks: `npm run lint`, `npm test`, `npm run build`.
 
 ## Links that are not set
 
-Set these in `src/links.ts`: the Stripe Payment Link, the Volley link, the petition, the Facebook page and the contact email. A link that is empty shows "Link coming soon".
+Set these in `src/links.ts`: the Stripe Payment Link, the Volley link, the petition, the Facebook page and the Web3Forms key. A link that is empty shows "Link coming soon". Without the Web3Forms key, the "Get Involved" form cannot send.
 
 ## Site updates from GitHub issues
 
@@ -39,7 +39,7 @@ Set these in `src/links.ts`: the Stripe Payment Link, the Volley link, the petit
 
 Setup:
 
-1. Add the repository secret `ANTHROPIC_API_KEY`.
+1. Run `claude setup-token`. Add the token as the repository secret `CLAUDE_CODE_OAUTH_TOKEN`. Claude then runs on that Claude subscription, not on API credits.
 2. Set the repository variable `ISSUE_AGENT_USERS` to a JSON list of GitHub logins, for example `["shaunnez"]`.
 
 Safety limits:
