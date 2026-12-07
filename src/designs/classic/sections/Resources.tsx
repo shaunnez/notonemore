@@ -6,7 +6,7 @@ export function Resources() {
   return (
     <section id="resources" className="bg-cream">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:py-20">
-        <SectionHeading eyebrow="Support, information and safe pathways" title="Resources" />
+        <SectionHeading eyebrow="Help, healing and reporting" title="Support & Resources" />
 
         <div id="get-help" className="mt-10">
           <h3 className="font-serif text-3xl font-bold text-ink">Get Help Now</h3>

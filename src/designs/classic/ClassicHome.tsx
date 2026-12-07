@@ -1,30 +1,24 @@
-import type { ClassicVariant } from './ClassicLayout'
 import { Hero } from './Hero'
-import { QuickLinks } from './QuickLinks'
+import { QuickBar } from './QuickBar'
 import { GetInvolved } from './sections/GetInvolved'
 import { Kaupapa } from './sections/Kaupapa'
 import { March } from './sections/March'
+import { Overview } from './sections/Overview'
 import { Resources } from './sections/Resources'
-import { Wants } from './sections/Wants'
-import { Why } from './sections/Why'
+import { Voices } from './sections/Voices'
 
-const heroImages: Record<ClassicVariant, string> = {
-  landscape: '/images/hero-cabbage-trees.jpg',
-  fern: '/images/hero-dunes-sunset.jpg',
-}
-
-/** The scrolling home page for designs 1 and 3. The section order matches the menu order. */
-export function ClassicHome({ variant }: { variant: ClassicVariant }) {
+/** The scrolling home page. The top part (hero to quick links) follows the client mockup. */
+export function ClassicHome() {
   return (
     <>
-      <Hero image={heroImages[variant]} />
-      <QuickLinks />
-      <Kaupapa withBand={variant === 'fern'} />
-      <Why />
-      <Wants />
+      <Hero />
+      <Kaupapa />
+      <Overview />
+      <Voices />
+      <QuickBar />
       <March />
-      <Resources />
       <GetInvolved />
+      <Resources />
     </>
   )
 }

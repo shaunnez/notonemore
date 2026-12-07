@@ -4,16 +4,11 @@ import { QuickExit } from '../../components/QuickExit'
 import { Footer } from './Footer'
 import { Header } from './Header'
 
-/** Design 1 is "landscape". Design 3 is "fern": it adds the fern logo and the photo band. */
-export type ClassicVariant = 'landscape' | 'fern'
-
-type Props = { variant: ClassicVariant; children: ReactNode }
-
-export function ClassicLayout({ variant, children }: Props) {
+export function ClassicLayout({ children }: { children: ReactNode }) {
   return (
     <div className="font-sans">
-      <PreviewBar design={variant === 'landscape' ? 1 : 3} />
-      <Header showFern={variant === 'fern'} />
+      <PreviewBar />
+      <Header />
       <main>{children}</main>
       <Footer />
       <QuickExit />

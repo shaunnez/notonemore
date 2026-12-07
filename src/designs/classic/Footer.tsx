@@ -1,11 +1,10 @@
-import { Link } from 'react-router-dom'
 import { ExternalLink } from '../../components/ExternalLink'
 import { SectionLink } from '../../components/SectionLink'
 import { useSite } from '../../site'
 import { nav } from './nav'
 
 export function Footer() {
-  const { donate, region } = useSite()
+  const { region } = useSite()
   return (
     <footer className="bg-ink-deep text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 md:grid-cols-3">
@@ -18,13 +17,10 @@ export function Footer() {
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-2 text-lg">
           {nav.map((item) => (
-            <SectionLink key={item.hash} hash={item.hash} className="hover:underline">
+            <SectionLink key={item.label} hash={item.hash} className="hover:underline">
               {item.label}
             </SectionLink>
           ))}
-          <Link to={donate} className="hover:underline">
-            Donate
-          </Link>
           <ExternalLink href={region.facebookUrl} className="hover:underline">
             Facebook
           </ExternalLink>

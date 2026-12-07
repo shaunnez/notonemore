@@ -1,45 +1,46 @@
-import { Fern } from '../../../components/Fern'
-import { SectionHeading } from '../SectionHeading'
-import { kaupapaIntro, pillars } from '../../shared/copy'
+import { FlagOff, Handshake, Leaf, ShieldCheck, Users } from 'lucide-react'
+import { noFlags, pillarGroups } from '../../shared/copy'
 
-/** "Our Kaupapa". Design 3 opens the section with the photo band from the mockup. */
-export function Kaupapa({ withBand }: { withBand: boolean }) {
+// One icon for each pillar, in the order of pillarGroups.
+const icons = [
+  [Users, Handshake],
+  [ShieldCheck, Leaf],
+]
+
+/** "Our Kaupapa": the four pillars and the "No Flags" statement, under the hero. */
+export function Kaupapa() {
   return (
-    <section id="kaupapa" className="bg-white">
-      {withBand && (
-        <div className="grid lg:grid-cols-[2fr_3fr]">
-          <img
-            src="/images/pohutukawa.jpg"
-            alt="Red pōhutukawa flowers against a blue sky"
-            className="h-56 w-full object-cover lg:h-full"
-          />
-          <div className="relative overflow-hidden bg-ink px-6 py-12 text-white sm:px-14">
-            <Fern className="pointer-events-none absolute -right-10 -bottom-16 h-80 w-80 text-white/10" />
-            <h2 className="font-serif text-4xl leading-tight font-semibold italic sm:text-5xl">
-              A People’s Movement
-              <br />
-              for Safer Childhoods
-            </h2>
-            <div className="mt-4 h-1 w-64 max-w-full rounded bg-crimson" />
-            <p className="mt-5 max-w-xl text-xl leading-snug sm:text-2xl">
-              A united, peaceful, nationwide movement. All communities. All whānau. A safer Aotearoa for every child.
-            </p>
-          </div>
-        </div>
-      )}
-
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:py-20">
-        <SectionHeading eyebrow="Who we are" title="Our Kaupapa" />
-        <p className="mt-6 max-w-3xl text-xl leading-relaxed text-ink sm:text-2xl">
-          {kaupapaIntro} Our kaupapa has four parts.
-        </p>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {pillars.map(({ title, text }) => (
-            <div key={title} className="rounded-lg border-t-4 border-crimson bg-cream p-6 text-ink">
-              <h3 className="font-serif text-2xl font-bold">{title}.</h3>
-              <p className="mt-2 text-lg leading-snug">{text}</p>
+    <section id="kaupapa" className="bg-cream text-ink">
+      <h2 className="sr-only">Our Kaupapa</h2>
+      <div className="mx-auto grid max-w-7xl gap-8 px-6 py-8 lg:grid-cols-[3fr_2fr] lg:items-center">
+        <div className="grid gap-6 sm:grid-cols-2 sm:divide-x sm:divide-ink/15">
+          {pillarGroups.map((group, g) => (
+            <div key={group.audience} className="sm:px-3">
+              <p className="text-center text-sm tracking-[0.2em] text-crimson uppercase">{group.audience}</p>
+              <div className="mt-2 grid grid-cols-2 divide-x divide-ink/15">
+                {group.pillars.map(({ title, text }, p) => {
+                  const Icon = icons[g][p]
+                  return (
+                    <div key={title} className="px-3 text-center">
+                      <Icon className="mx-auto h-10 w-10" strokeWidth={1.5} aria-hidden="true" />
+                      <h3 className="mt-1 font-serif text-2xl font-bold">{title}</h3>
+                      <p className="text-lg leading-snug">{text}</p>
+                    </div>
+                  )
+                })}
+              </div>
             </div>
           ))}
+        </div>
+
+        <div id="no-flags" className="flex gap-4 lg:border-l lg:border-ink/20 lg:pl-8">
+          <FlagOff className="h-12 w-12 shrink-0 text-crimson" strokeWidth={1.5} aria-hidden="true" />
+          <div>
+            <h3 className="font-serif text-3xl leading-none font-bold tracking-wide text-crimson uppercase">
+              {noFlags.title}
+            </h3>
+            <p className="mt-2 text-lg leading-snug">{noFlags.text}</p>
+          </div>
         </div>
       </div>
     </section>

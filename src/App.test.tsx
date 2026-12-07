@@ -14,9 +14,11 @@ beforeAll(() => {
   }
 })
 
+const realKey = links.web3formsKey
+
 afterEach(() => {
   cleanup()
-  links.web3formsKey = ''
+  links.web3formsKey = realKey
   vi.unstubAllGlobals()
 })
 
@@ -28,41 +30,50 @@ function renderAt(path: string) {
   )
 }
 
-const designs = ['/design-1', '/design-2', '/design-3']
-
-describe.each(designs)('%s', (base) => {
+describe('the home page', () => {
   it('has a section on the page for every menu link', () => {
-    renderAt(base)
+    renderAt('/')
     const menuLinks = within(screen.getByRole('navigation', { name: 'Main' })).getAllByRole('link')
     const hashes = menuLinks.map((link) => link.getAttribute('href')!).filter((href) => href.includes('#'))
 
-    expect(hashes.length).toBeGreaterThanOrEqual(5)
+    expect(hashes.length).toBeGreaterThanOrEqual(6)
     for (const href of hashes) {
       const id = href.split('#')[1]
       expect(document.getElementById(id), `menu link ${href} has no section with id "${id}"`).not.toBeNull()
     }
   })
 
-  it('has a menu link to its own donate page', () => {
-    renderAt(base)
-    const menu = within(screen.getByRole('navigation', { name: 'Main' }))
-    expect(menu.getByRole('link', { name: /donate/i }).getAttribute('href')).toBe(`${base}/donate`)
+  it('has a section on the page for every shortcut link', () => {
+    renderAt('/')
+    const shortcuts = within(screen.getByRole('navigation', { name: 'Shortcuts' })).getAllByRole('link')
+    expect(shortcuts.length).toBeGreaterThanOrEqual(4)
+    for (const link of shortcuts) {
+      const id = link.getAttribute('href')!.split('#')[1]
+      expect(document.getElementById(id), `shortcut has no section with id "${id}"`).not.toBeNull()
+    }
   })
 
-  it('shows the donate page with both payment options', () => {
-    renderAt(`${base}/donate`)
-    expect(screen.getByRole('heading', { level: 2, name: 'Donate' })).toBeTruthy()
-    expect(screen.getByText('Donate with Stripe')).toBeTruthy()
-    expect(screen.getAllByText('Donate with Volley').length).toBeGreaterThan(0)
+  it('shows the text of the client mockup', () => {
+    renderAt('/')
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/^We march because we love children/)
+    expect(screen.getByRole('heading', { name: 'No Flags' })).toBeTruthy()
+    expect(within(document.getElementById('why')!).getAllByRole('listitem')).toHaveLength(7)
+    expect(within(document.getElementById('wants')!).getAllByRole('listitem')).toHaveLength(7)
+    expect(within(document.getElementById('voices')!).getAllByRole('listitem')).toHaveLength(9)
+  })
+
+  it('has no donate link or button', () => {
+    renderAt('/')
+    expect(screen.queryByText(/donate/i)).toBeNull()
   })
 
   it('has a quick exit button', () => {
-    renderAt(base)
+    renderAt('/')
     expect(screen.getByRole('button', { name: 'Quick exit' })).toBeTruthy()
   })
 
   it('opens the form with the topic of the card that was selected', () => {
-    renderAt(base)
+    renderAt('/')
     fireEvent.click(screen.getByRole('button', { name: /Partner With Us/ }))
     const form = within(screen.getByRole('dialog', { name: 'Get involved' }))
     expect((form.getByLabelText('How do you want to help?') as HTMLSelectElement).value).toBe('Partner With Us')
@@ -71,12 +82,17 @@ describe.each(designs)('%s', (base) => {
     expect(screen.queryByRole('dialog')).toBeNull()
 
     fireEvent.click(screen.getByRole('button', { name: /Find Out More/ }))
-    const topic = within(screen.getByRole('dialog')).getByLabelText('How do you want to help?') as HTMLSelectElement
-    expect(topic.value).toBe('Become a Founding Supporter')
+    const topic = () => within(screen.getByRole('dialog')).getByLabelText('How do you want to help?') as HTMLSelectElement
+    expect(topic().value).toBe('Become a Founding Supporter')
+
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Close' }))
+    fireEvent.click(screen.getByRole('button', { name: /Become a Voice for Change/ }))
+    expect(topic().value).toBe('Become a Voice for Change')
   })
 
   it('does not send the form while the Web3Forms key is not set', () => {
-    renderAt(base)
+    links.web3formsKey = ''
+    renderAt('/')
     fireEvent.click(screen.getByRole('button', { name: /Become an Ambassador/ }))
     const form = within(screen.getByRole('dialog'))
     expect((form.getByRole('button', { name: 'Send' }) as HTMLButtonElement).disabled).toBe(true)
@@ -87,7 +103,7 @@ describe.each(designs)('%s', (base) => {
     links.web3formsKey = 'test-key'
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => ({ success: true }) })
     vi.stubGlobal('fetch', fetchMock)
-    renderAt(base)
+    renderAt('/')
     fireEvent.click(screen.getByRole('button', { name: /Media & Publicity/ }))
     const form = within(screen.getByRole('dialog'))
     fireEvent.change(form.getByLabelText('Your name'), { target: { value: 'Aroha' } })
@@ -116,7 +132,7 @@ describe.each(designs)('%s', (base) => {
       vi.fn().mockResolvedValue({ ok: false, status: 429, json: async () => ({ success: false }) }),
     )
     vi.spyOn(console, 'error').mockImplementation(() => {})
-    renderAt(base)
+    renderAt('/')
     fireEvent.click(screen.getByRole('button', { name: /Become a Sponsor/ }))
     const form = within(screen.getByRole('dialog'))
     fireEvent.change(form.getByLabelText('Your name'), { target: { value: 'Aroha' } })
@@ -130,10 +146,10 @@ describe.each(designs)('%s', (base) => {
   })
 
   it('opens the share window with links back to this page', () => {
-    renderAt(base)
+    renderAt('/')
     fireEvent.click(screen.getByRole('button', { name: /Spread the Word/ }))
     const share = within(screen.getByRole('dialog', { name: 'Spread the word' }))
-    const pageUrl = encodeURIComponent(`${window.location.origin}${base}`)
+    const pageUrl = encodeURIComponent(`${window.location.origin}/`)
 
     expect(share.getByRole('link', { name: 'Facebook' }).getAttribute('href')).toBe(
       `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`,
@@ -143,22 +159,14 @@ describe.each(designs)('%s', (base) => {
     expect(share.getByRole('link', { name: 'Email' }).getAttribute('href')).toMatch(/^mailto:\?subject=/)
     expect(share.getByText(/Join the march on 30 January 2027/)).toBeTruthy()
   })
-
-  it('keeps the Donate Now card as a link to the donate page', () => {
-    renderAt(base)
-    const main = within(screen.getByRole('main'))
-    expect(main.getByRole('link', { name: /^Donate Now/ }).getAttribute('href')).toBe(`${base}/donate`)
-  })
-
-  it('shows "page not found" for a region that does not exist', () => {
-    renderAt(`${base}/no-such-region`)
-    expect(screen.getByRole('heading', { name: 'Page not found' })).toBeTruthy()
-  })
 })
 
-it('lists the three designs on the first page', () => {
-  renderAt('/')
-  for (const base of designs) {
-    expect(screen.getByRole('link', { name: `Open design ${base.at(-1)}` }).getAttribute('href')).toBe(base)
-  }
+it('shows "page not found" for a region that does not exist', () => {
+  renderAt('/no-such-region')
+  expect(screen.getByRole('heading', { name: 'Page not found' })).toBeTruthy()
+})
+
+it.each(['/design-1', '/design-2', '/design-3'])('sends the old preview link %s to the home page', (path) => {
+  renderAt(path)
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/^We march/)
 })

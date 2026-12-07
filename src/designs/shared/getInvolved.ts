@@ -1,11 +1,11 @@
-import { HandHeart, Handshake, Heart, Laptop, Megaphone, Send, Sprout, Video, type LucideIcon } from 'lucide-react'
+import { Handshake, Heart, Laptop, Megaphone, Send, Sprout, Video, type LucideIcon } from 'lucide-react'
 
-/** Where a card sends the visitor: the contact email, the donate page, or the Facebook page. */
-export type Action = 'contact' | 'donate' | 'share'
+/** What a card opens: the contact form or the share window. */
+export type Action = 'contact' | 'share'
 
 export type InvolveCard = { title: string; text: string; icon: LucideIcon; action: Action }
 
-// The "Get Involved" cards. Every design shows these.
+// The "Get Involved" cards.
 export const involveCards: InvolveCard[] = [
   {
     title: 'Become an Ambassador',
@@ -36,12 +36,6 @@ export const involveCards: InvolveCard[] = [
     text: 'Get involved in fundraising or host your own event to support our kaupapa.',
     icon: Heart,
     action: 'contact',
-  },
-  {
-    title: 'Donate Now',
-    text: 'Make a direct contribution to help fund our campaigns, resources and advocacy for safer children.',
-    icon: HandHeart,
-    action: 'donate',
   },
   {
     title: 'Media & Publicity',

@@ -19,5 +19,5 @@ export const national: Region = {
 }
 
 // To add a region page, add an entry here. The key is the URL:
-// "auckland" is served at /design-1/auckland, /design-2/auckland and /design-3/auckland.
+// "auckland" is served at /auckland.
 export const regions: Record<string, Region> = {}

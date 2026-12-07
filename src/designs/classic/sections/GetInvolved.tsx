@@ -4,15 +4,9 @@ import { Fern } from '../../../components/Fern'
 import { CardLink } from '../../shared/CardLink'
 import { foundingSupporter, involveCards } from '../../shared/getInvolved'
 import { InvolveModals } from '../../shared/InvolveModals'
-import type { InvolveModal, ModalTheme } from '../../shared/modalTypes'
+import type { InvolveModal } from '../../shared/modalTypes'
+import { modalTheme } from '../modalTheme'
 import { SectionHeading } from '../SectionHeading'
-
-const modalTheme: ModalTheme = {
-  panel: 'rounded-xl bg-white text-ink',
-  heading: 'font-serif',
-  button: 'rounded-md bg-crimson text-white hover:bg-crimson-dark',
-  field: 'rounded-md border border-ink/30 bg-white',
-}
 
 export function GetInvolved() {
   const [modal, setModal] = useState<InvolveModal | null>(null)
@@ -34,13 +28,7 @@ export function GetInvolved() {
             >
               <div className="flex items-center gap-3">
                 <card.icon className="h-9 w-9 shrink-0 text-crimson" strokeWidth={1.5} aria-hidden="true" />
-                <h3
-                  className={`font-serif text-xl leading-tight font-bold ${
-                    card.action === 'donate' ? 'rounded-md bg-crimson px-3 py-1.5 text-white' : ''
-                  }`}
-                >
-                  {card.title}
-                </h3>
+                <h3 className="font-serif text-xl leading-tight font-bold">{card.title}</h3>
               </div>
               <p className="mt-3 grow text-lg leading-snug">{card.text}</p>
               <ArrowRight

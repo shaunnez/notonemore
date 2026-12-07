@@ -4,31 +4,26 @@ A React single-page site (Vite, TypeScript, Tailwind CSS 4, React Router). Railw
 
 ## State of the project
 
-The client has not chosen a design. Three designs are live for review:
+The client chose one design. The site is one scrolling home page at `/`. The code of the page is in `src/designs/classic/`.
 
-- `/design-1` and `/design-3` use `src/designs/classic/`. Design 3 adds the fern logo and the photo band.
-- `/design-2` uses `src/designs/brush/`.
-- `/` is the page that links to the three designs (`src/pages/Chooser.tsx`).
-
-If a request does not name a design, apply the change to all designs that show that content.
+The top part of the home page (hero, kaupapa, the three cards, "Different voices" and the shortcut bar) follows the client mockup.
 
 ## Where content is
 
 | Content | File |
 | --- | --- |
-| Facebook, petition, Stripe and Volley links, and the Web3Forms key | `src/links.ts` |
+| Facebook, petition and "her story" links, and the Web3Forms key | `src/links.ts` |
 | March date and meeting point, region pages | `src/regions.ts` |
-| Text that all designs share (hero, kaupapa, why, wants, march, donate) | `src/designs/shared/copy.ts` |
+| Text of the home page (hero, pillars, No Flags, story, 7 whys, wants, voices, march) | `src/designs/shared/copy.ts` |
 | "Get Involved" cards | `src/designs/shared/getInvolved.ts` |
 | "Get Involved" form (opens from a card) | `src/designs/shared/ContactModal.tsx` |
 | "Spread the Word" window and its message | `src/designs/shared/ShareModal.tsx`, `shareIntro` in `copy.ts` |
 | Quick exit button | `src/components/QuickExit.tsx` |
 | Helpline names and phone numbers | `src/designs/shared/helplines.ts` |
-| Menu of designs 1 and 3 | `src/designs/classic/nav.ts` |
-| Menu of design 2 | `src/designs/brush/nav.ts` |
-| One section of designs 1 and 3 | `src/designs/classic/sections/<Name>.tsx` |
-| One section of design 2 | `src/designs/brush/sections/<Name>.tsx` |
-| Donate pages | `src/designs/classic/ClassicDonate.tsx`, `src/designs/brush/BrushDonate.tsx` |
+| Menu | `src/designs/classic/nav.ts` |
+| Shortcut bar | `src/designs/classic/QuickBar.tsx` |
+| Hero | `src/designs/classic/Hero.tsx` |
+| One section of the home page | `src/designs/classic/sections/<Name>.tsx` |
 | Photos | `public/images/` (sources are in `public/images/CREDITS.md`) |
 
 ## Rules
@@ -39,6 +34,8 @@ If a request does not name a design, apply the change to all designs that show t
 - Do not write a quote or a story for a real person. Use only the words that the request supplies.
 - Text in square brackets, for example `[Statistic to come.]`, marks content that the organisers must supply.
 - Use te reo Māori macrons (whānau, pōhutukawa).
+- Do not add a donate button, a donate link or a donate page. The client does not want one.
+- Do not use a photo that shows the face of a child.
 - Do not add a dependency for a content change.
 
 ## Checks

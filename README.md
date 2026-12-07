@@ -17,16 +17,14 @@ Checks: `npm run lint`, `npm test`, `npm run build`.
 
 | Path | Page |
 | --- | --- |
-| `/` | Links to the three design previews |
-| `/design-1`, `/design-2`, `/design-3` | One scrolling home page for each design |
-| `/design-N/donate` | The donate page of that design |
-| `/design-N/<region>` | A region page. Add the region to `src/regions.ts`. |
+| `/` | The scrolling home page |
+| `/<region>` | A region page. Add the region to `src/regions.ts`. |
 
 `CLAUDE.md` lists the file for each piece of content.
 
 ## Links that are not set
 
-Set these in `src/links.ts`: the Stripe Payment Link, the Volley link, the petition, the Facebook page and the Web3Forms key. A link that is empty shows "Link coming soon". Without the Web3Forms key, the "Get Involved" form cannot send.
+Set these in `src/links.ts`: the petition, the Facebook page, the "her story" page and the Web3Forms key. A link that is empty shows "Link coming soon". Without the Web3Forms key, the "Get Involved" form cannot send.
 
 ## Site updates from GitHub issues
 

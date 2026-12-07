@@ -4,7 +4,7 @@ import { useSite } from '../site'
 
 type Props = { hash: string; className?: string; onClick?: () => void; children: ReactNode }
 
-/** A menu link that scrolls to a section of the home page. It also works from the donate page. */
+/** A menu link that scrolls to a section of the home page. */
 export function SectionLink({ hash, className, onClick, children }: Props) {
   const { home } = useSite()
   return (

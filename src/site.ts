@@ -1,12 +1,10 @@
 import { createContext, useContext } from 'react'
 import type { Region } from './regions'
 
-/** The paths and region of the page that is on screen. */
+/** The path and region of the page that is on screen. */
 export type Site = {
-  /** Path of the scrolling home page, e.g. "/design-1" or "/design-1/auckland". */
+  /** Path of the scrolling home page: "/" or a region page, e.g. "/auckland". */
   home: string
-  /** Path of the donate page. */
-  donate: string
   region: Region
 }
 
