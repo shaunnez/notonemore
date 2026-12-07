@@ -238,7 +238,7 @@ function EditBar({ password, onExit }: { password: string; onExit: () => void })
       data-edit-ui
       role="region"
       aria-label="Edit mode"
-      className="fixed bottom-4 left-4 z-50 max-w-[min(34rem,calc(100vw-2rem))] rounded-xl border-2 border-white bg-black p-4 font-sans text-base text-white shadow-lg"
+      className="fixed bottom-4 left-4 z-50 max-w-[min(42rem,calc(100vw-2rem))] rounded-xl border-2 border-white bg-black p-4 font-sans text-base text-white shadow-lg"
     >
       <p className="text-lg font-semibold">Edit mode</p>
       <p className="leading-snug text-white/85">
