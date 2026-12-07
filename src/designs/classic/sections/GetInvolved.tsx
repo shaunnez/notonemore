@@ -30,11 +30,19 @@ export function GetInvolved() {
               key={card.title}
               card={card}
               onOpen={setModal}
-              className="group flex flex-col rounded-lg border border-ink/15 bg-cream p-6 text-ink hover:border-crimson"
+              className="group flex flex-col rounded-lg border border-ink/15 bg-cream p-5 text-ink hover:border-crimson"
             >
-              <card.icon className="h-10 w-10 text-crimson" strokeWidth={1.5} aria-hidden="true" />
-              <h3 className="mt-3 font-serif text-2xl leading-tight font-bold">{card.title}</h3>
-              <p className="mt-2 grow text-lg leading-snug">{card.text}</p>
+              <div className="flex items-center gap-3">
+                <card.icon className="h-9 w-9 shrink-0 text-crimson" strokeWidth={1.5} aria-hidden="true" />
+                <h3
+                  className={`font-serif text-xl leading-tight font-bold ${
+                    card.action === 'donate' ? 'rounded-md bg-crimson px-3 py-1.5 text-white' : ''
+                  }`}
+                >
+                  {card.title}
+                </h3>
+              </div>
+              <p className="mt-3 grow text-lg leading-snug">{card.text}</p>
               <ArrowRight
                 className="mt-4 h-8 w-8 self-end rounded-full border border-crimson p-1.5 text-crimson group-hover:bg-crimson group-hover:text-white"
                 aria-hidden="true"

@@ -39,14 +39,16 @@ export function TakeAction() {
             onOpen={setModal}
             className="group flex flex-col rounded-2xl border-2 border-forest/15 bg-white/50 p-5 hover:border-clay"
           >
-            <div className="flex items-start gap-3">
+            <div className="flex items-center gap-3">
               <span className="relative shrink-0">
                 <card.icon className="h-12 w-12 text-forest-deep" strokeWidth={1.25} aria-hidden="true" />
                 <Spark className="absolute -top-3 -right-3 h-5 w-5 -scale-x-100 text-clay" />
               </span>
               <h3
-                className={`border-b-2 border-clay/50 pb-1 text-2xl leading-tight font-bold text-forest-deep ${
-                  card.action === 'donate' ? 'rounded bg-clay/20 px-2' : ''
+                className={`text-2xl leading-tight font-bold text-forest-deep ${
+                  card.action === 'donate'
+                    ? '-rotate-1 rounded-[0.5rem_1.1rem_0.6rem_1.2rem] bg-clay/40 px-3 py-1.5'
+                    : 'border-b-2 border-clay/50 pb-1'
                 }`}
               >
                 {card.title}
