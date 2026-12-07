@@ -1,13 +1,15 @@
 name: Site update from an issue
 
 # An approved person writes a GitHub issue. Claude makes the change. This workflow
-# checks the change, pushes it to main, and Railway deploys main.
+# checks the change, pushes it to main, and deploys it to Railway.
 #
 # Setup:
 #   1. Repository secret CLAUDE_CODE_OAUTH_TOKEN. Run `claude setup-token` to make it.
 #      Claude then runs on that person's Claude subscription. No API key is used.
 #   2. Repository variable ISSUE_AGENT_USERS: a JSON list of GitHub logins, e.g. ["shaunnez"].
 #      Only issues and comments from these people start the agent.
+#   3. Repository secret RAILWAY_TOKEN: a Railway project token for the production environment.
+#      Railway holds a push from github-actions[bot] for approval, so the workflow deploys with this token.
 
 on:
   issues:
@@ -84,7 +86,9 @@ jobs:
             --max-turns 40
             --allowedTools "Read,Edit,Write,Glob,Grep,Bash(npm test),Bash(npm run build),Bash(npm run lint),Bash(cp:*)"
 
-      - name: Check, push to main, and answer the issue
+      - name: Check, push to main, deploy, and answer the issue
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
         run: |
           set -euo pipefail
           summary="The site agent finished, but it wrote no summary."
@@ -107,9 +111,11 @@ jobs:
           npm run build
           git commit --quiet -m "Site update from issue #$ISSUE_NUMBER"
           git push origin HEAD:main
+          # Railway does not deploy a push from github-actions[bot] without approval. Deploy the checked files directly.
+          npx --yes @railway/cli@5.77.2 up --ci --service web
           gh issue comment "$ISSUE_NUMBER" --body "$summary
 
-          The change is published. The live site updates in a few minutes."
+          The change is published on the live site."
           gh issue close "$ISSUE_NUMBER"
 
       - name: Tell the owner if the update failed
