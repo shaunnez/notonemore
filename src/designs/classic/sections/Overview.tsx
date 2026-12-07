@@ -8,19 +8,19 @@ import { story, wants, whys } from '../../shared/copy'
 export function Overview() {
   return (
     <div className="bg-white">
-      <div className="mx-auto grid max-w-7xl gap-6 px-6 py-10 lg:grid-cols-[1fr_1fr_1.2fr]">
+      <div className="mx-auto grid max-w-[90rem] gap-6 px-6 py-10 lg:grid-cols-[1.15fr_1.1fr_1.3fr]">
         <section id="our-story" className="flex flex-col overflow-hidden rounded-xl bg-cream text-ink sm:flex-row lg:flex-col xl:flex-row">
           <img
             src="/images/pohutukawa.jpg"
             alt="Red pōhutukawa flowers against a blue sky"
-            className="h-44 w-full object-cover sm:h-auto sm:w-1/3 lg:h-44 lg:w-full xl:h-auto xl:w-1/3"
+            className="h-44 w-full object-cover sm:h-auto sm:w-2/5 lg:h-44 lg:w-full xl:h-auto xl:w-[38%]"
           />
-          <div className="p-6">
-            <h2 className="font-serif text-[1.7rem] leading-tight font-semibold italic">{story.title}</h2>
-            <p className="mt-3 text-lg leading-snug">{story.text}</p>
+          <div className="flex flex-1 flex-col items-start p-6 xl:p-5">
+            <h2 className="font-serif text-[1.7rem] leading-tight font-semibold italic xl:text-2xl">{story.title}</h2>
+            <p className="mt-3 mb-5 text-lg leading-snug">{story.text}</p>
             <ExternalLink
               href={links.herStory}
-              className="mt-4 inline-flex items-center gap-2 rounded-md border border-ink/60 px-4 py-2 text-lg hover:bg-white"
+              className="mt-auto inline-flex items-center gap-2 rounded-md border border-ink/60 px-4 py-2 text-lg hover:bg-white"
             >
               {story.button} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ExternalLink>

@@ -5,7 +5,10 @@ import { App } from './App'
 import { links } from './links'
 
 // jsdom has no canvas, so the test gives the JPEG data.
-vi.mock('./edit/photo', () => ({ toJpegBase64: vi.fn().mockResolvedValue('SlBFRw==') }))
+vi.mock('./edit/photo', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./edit/photo')>()),
+  toJpeg: vi.fn().mockResolvedValue({ data: 'SlBFRw==', width: 480, height: 640, bytes: 40_960 }),
+}))
 
 beforeAll(() => {
   // jsdom has no scrolling.
@@ -238,10 +241,14 @@ describe('edit mode', () => {
     const bar = within(screen.getByRole('region', { name: 'Edit mode' }))
     const photo = document.querySelector('img[src="/images/voices-law.jpg"]') as HTMLImageElement
 
+    fireEvent.mouseOver(photo)
+    expect(bar.getByText(/Best size for this photo: 480 x 600 pixels or larger/)).toBeTruthy()
+
     fireEvent.click(photo)
     fireEvent.change(bar.getByLabelText('New photo'), {
       target: { files: [new File(['photo'], 'gavel.png', { type: 'image/png' })] },
     })
+    expect(await bar.findByText(/The new photo is 480 x 640 pixels and 40 KB\./)).toBeTruthy()
     fireEvent.click(await bar.findByRole('button', { name: 'Send changes (1)' }))
 
     expect((await bar.findByRole('status')).textContent).toMatch(/^Sent\./)

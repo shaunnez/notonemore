@@ -1,20 +1,39 @@
-/** A decorative koru pattern: three curls that grow from one stem. */
+/**
+ * The path of one koru curl. It starts at the outer end of the curl, at "startAngle" (degrees, clockwise
+ * from the right), and turns to the centre. A positive "turns" value turns clockwise.
+ */
+function curl(cx: number, cy: number, radius: number, startAngle: number, turns: number): string {
+  const steps = 48
+  const points = Array.from({ length: steps + 1 }, (_, i) => {
+    const t = i / steps
+    const angle = ((startAngle + t * turns * 360) * Math.PI) / 180
+    const r = radius * (1 - 0.76 * t)
+    return `${(cx + r * Math.cos(angle)).toFixed(1)} ${(cy + r * Math.sin(angle)).toFixed(1)}`
+  })
+  return `L ${points.join(' L ')}`
+}
+
+/** A decorative koru pattern from the client mockup: two curls under a band that sweeps up to the right. */
 export function Koru({ className }: { className?: string }) {
-  const curl = 'M0 0 C 30 -6 52 -30 44 -52 C 38 -68 16 -70 10 -55 C 6 -44 16 -36 24 -42'
   return (
     <svg
-      viewBox="0 0 240 100"
+      viewBox="0 0 300 100"
       className={className}
       fill="none"
       stroke="currentColor"
-      strokeWidth="7"
       strokeLinecap="round"
+      strokeLinejoin="round"
+      overflow="visible"
       aria-hidden="true"
     >
-      <path d="M0 96 C 80 96 170 92 240 70" />
-      <path d={curl} transform="translate(60 96)" />
-      <path d={curl} transform="translate(120 94) scale(1.15)" />
-      <path d={curl} transform="translate(185 86) scale(0.8)" />
+      {/* A faint band that runs under the last shortcut. */}
+      <path d="M-300 112 C -200 78 -90 78 10 112" strokeWidth="12" opacity="0.18" />
+      {/* The band that sweeps from the bottom left to the top right. */}
+      <path d="M-10 112 C 90 104 130 22 222 4 C 256 -3 286 2 310 12" strokeWidth="15" opacity="0.5" />
+      {/* The small curl. Its stem comes from the bottom left. */}
+      <path d={`M60 114 C 104 110 129 100 129 74 ${curl(150, 74, 21, 180, 1.5)}`} strokeWidth="7.5" opacity="0.6" />
+      {/* The large curl. Its stem comes from the right edge. */}
+      <path d={`M312 42 C 284 28 254 23 226 23 ${curl(226, 50, 27, 270, -1.5)}`} strokeWidth="9.5" opacity="0.6" />
     </svg>
   )
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ChangeEvent } from 'react'
 import { forgetEditPassword, savedEditPassword, subscribeToEditPassword } from './editPassword'
-import { toJpegBase64 } from './photo'
+import { bestPhotoSize, toJpeg } from './photo'
 
 // Edit mode is temporary. It lets the client change text and photos on the page before the site goes live.
 // The server (server.js) makes a GitHub issue from the text changes, and the site-update workflow publishes it.
@@ -45,6 +45,11 @@ function findPhoto(event: MouseEvent): HTMLImageElement | null {
   return null
 }
 
+/** The size of a file in KB, as text. */
+function kilobytes(bytes: number): string {
+  return `${Math.max(1, Math.round(bytes / 1024)).toLocaleString('en-NZ')} KB`
+}
+
 async function post(url: string, body: object): Promise<Response> {
   return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
 }
@@ -66,6 +71,8 @@ function EditBar({ password, onExit }: { password: string; onExit: () => void })
   const photoTarget = useRef<HTMLImageElement | null>(null)
   const fileInput = useRef<HTMLInputElement>(null)
   const [photoCount, setPhotoCount] = useState(0)
+  // What the client must know about the photo that the pointer is on, or about the photo that the client chose.
+  const [photoNote, setPhotoNote] = useState('')
   const [changes, setChanges] = useState<Change[]>([])
   const [paused, setPaused] = useState(false)
   const [status, setStatus] = useState<Status>('idle')
@@ -93,10 +100,18 @@ function EditBar({ password, onExit }: { password: string; onExit: () => void })
       setStatus('idle')
     }
 
-    const photoAt = (event: MouseEvent) =>
+    const photoAt = (event: MouseEvent): HTMLImageElement | null =>
       [...photos.current.keys()].find((photo) => photo === event.target) ?? findPhoto(event)
 
-    const onMouseOver = (event: MouseEvent) => hover(findEditable(event.target) ?? photoAt(event))
+    const onMouseOver = (event: MouseEvent) => {
+      const text = findEditable(event.target)
+      const photo = text ? null : photoAt(event)
+      hover(text ?? photo ?? null)
+      if (photo) {
+        const { width, height } = bestPhotoSize(photoPath(photo))
+        setPhotoNote(`Best size for this photo: ${width} x ${height} pixels or larger. A larger photo is made smaller for you.`)
+      }
+    }
 
     const onClick = (event: MouseEvent) => {
       if (event.target instanceof Element && event.target.closest('[data-edit-ui], dialog')) return
@@ -150,6 +165,11 @@ function EditBar({ password, onExit }: { password: string; onExit: () => void })
     }
   }, [paused])
 
+  /** The path of a site photo. A replaced photo keeps the path of the photo that it replaces. */
+  function photoPath(image: HTMLImageElement): string {
+    return photos.current.get(image)?.path ?? new URL(image.src).pathname
+  }
+
   /** Shows the photo that the client chose in place of the old photo, and keeps it for "Send changes". */
   async function choosePhoto(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0]
@@ -158,10 +178,16 @@ function EditBar({ password, onExit }: { password: string; onExit: () => void })
     event.target.value = ''
     if (!file || !image) return
     try {
-      const path = photos.current.get(image)?.path ?? new URL(image.src).pathname
-      const data = await toJpegBase64(file, Math.max(image.naturalWidth, 800))
-      photos.current.set(image, { path, data })
-      image.src = `data:image/jpeg;base64,${data}`
+      const path = photoPath(image)
+      const best = bestPhotoSize(path)
+      const jpeg = await toJpeg(file, best)
+      photos.current.set(image, { path, data: jpeg.data })
+      image.src = `data:image/jpeg;base64,${jpeg.data}`
+      const isSmall = jpeg.width < best.width || jpeg.height < best.height
+      setPhotoNote(
+        `Your file was ${kilobytes(file.size)}. The new photo is ${jpeg.width} x ${jpeg.height} pixels and ${kilobytes(jpeg.bytes)}.` +
+          (isSmall ? ` It is smaller than the best size (${best.width} x ${best.height} pixels), so it can look unclear.` : ''),
+      )
       image.setAttribute('data-edit-changed', '')
       setPhotoCount(photos.current.size)
       setStatus('idle')
@@ -217,6 +243,7 @@ function EditBar({ password, onExit }: { password: string; onExit: () => void })
           ? 'Editing is paused. Links and buttons work.'
           : 'Select text to change it. Select a photo to replace it.'}
       </p>
+      {photoNote && !paused && <p className="mt-2 rounded-md bg-white/15 p-2 leading-snug">{photoNote}</p>}
       {status === 'sent' && (
         <p role="status" className="mt-2 rounded-md bg-green-800 p-2 leading-snug">
           Sent. The site shows your changes in about 5 minutes. Then reload the page.

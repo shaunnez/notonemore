@@ -5,22 +5,12 @@ export const heroHeadline =
 
 export const heroTagline = 'Community. Connection. Protection. Change.'
 
-/** The four parts of the kaupapa. Each pair has the people that it is for. */
-export const pillarGroups = [
-  {
-    audience: 'For survivors',
-    pillars: [
-      { title: 'Community', text: 'Stronger together' },
-      { title: 'Connection', text: 'People, support, belonging' },
-    ],
-  },
-  {
-    audience: 'For our tamariki',
-    pillars: [
-      { title: 'Protection', text: 'Children’s safety first' },
-      { title: 'Change', text: 'Real, lasting reform' },
-    ],
-  },
+/** The four parts of the kaupapa. */
+export const pillars = [
+  { title: 'Community', text: 'Stronger together' },
+  { title: 'Connection', text: 'People, support, belonging' },
+  { title: 'Protection', text: 'Children’s safety first' },
+  { title: 'Change', text: 'Real, lasting reform' },
 ]
 
 export const noFlags = {

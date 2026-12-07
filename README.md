@@ -40,7 +40,7 @@ Setup: set these two variables on the Railway service. Edit mode is off if one i
 - `EDIT_PASSWORD`: the password that the client types.
 - `GITHUB_ISSUE_TOKEN`: a fine-grained GitHub token of a person in `ISSUE_AGENT_USERS`, with "Issues: read and write" (text) and "Contents: read and write" (photos) on this repository only.
 
-Limits: edit mode does not change text in the pop-up windows. A new photo replaces a JPEG photo that the site has now. The browser changes the new photo to a JPEG of 2000 px wide or less. Update `public/images/CREDITS.md` by hand.
+Limits: edit mode does not change text in the pop-up windows. A new photo replaces a JPEG photo that the site has now. Edit mode shows the best size for each photo (the sizes are in `src/edit/photo.ts`). The browser makes the new photo smaller to fill that size, and saves it as a compressed JPEG. Update `public/images/CREDITS.md` by hand.
 
 To remove edit mode: delete `src/edit/`, the `/edit` route and `<EditMode />` in `src/App.tsx`, the edit styles in `src/index.css`, the `/api/edit/` code in `server.js`, and the two Railway variables.
 
