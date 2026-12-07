@@ -46,7 +46,7 @@ export function Footer() {
         </div>
       </div>
       <p className="border-t border-white/15 px-6 py-4 text-center text-base text-white/70">
-        © 2026 Not 1 More Aotearoa New Zealand
+        © 2026 Not One More NZ
       </p>
     </footer>
   )
