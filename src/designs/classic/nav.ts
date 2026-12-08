@@ -7,23 +7,23 @@ export const nav: NavItem[] = [
     hash: 'kaupapa',
     children: [
       { label: 'Our Kaupapa', hash: 'kaupapa' },
-      { label: 'No Flags', hash: 'no-flags' },
-    ],
-  },
-  {
-    label: 'Our Why',
-    hash: 'why',
-    children: [
-      { label: 'How It Started', hash: 'our-story' },
-      { label: 'Our 7 Whys', hash: 'why' },
+      { label: 'No Agendas, No Flags', hash: 'no-flags' },
     ],
   },
   { label: 'Our Wants', hash: 'wants' },
   {
+    label: 'Our Message',
+    hash: 'message',
+    children: [
+      { label: 'Our Message', hash: 'message' },
+      { label: 'How NOT 1 MORE Began', hash: 'our-story' },
+      { label: 'Petitions', hash: 'petitions' },
+    ],
+  },
+  {
     label: 'The March',
     hash: 'march',
     children: [
-      { label: 'March Details', hash: 'march-details' },
       { label: 'Local Marches', hash: 'local-marches' },
       { label: 'On the Day', hash: 'on-the-day' },
     ],

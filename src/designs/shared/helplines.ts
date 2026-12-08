@@ -1,19 +1,24 @@
 // Helplines shown on the home page.
-// Numbers were checked against each organisation's own website on 7 December 2026.
+// Each number and website was checked against the organisation's own website on 9 December 2026.
 // Check them again before launch.
-export type Helpline = { name: string; who: string; phone: string; text?: string }
+export type Helpline = { name: string; who: string; phone?: string; text?: string; url?: string }
 
 export const helplines: Helpline[] = [
   {
-    name: 'Oranga Tamariki',
-    who: 'If you are worried about a child or young person. Free, 24 hours a day.',
-    phone: '0508 326 459',
+    name: 'Tika',
+    who: 'A new way to report sexual harm. Free legal support for adults aged 18 and over.',
+    url: 'https://www.tika.org.nz',
   },
   {
     name: 'Safe to Talk',
     who: 'Sexual harm helpline. Free and confidential, 24 hours a day.',
     phone: '0800 044 334',
     text: '4334',
+  },
+  {
+    name: 'Tautoko Mai',
+    who: 'Sexual harm support in the Bay of Plenty and Waikato. Free and confidential, 24 hours a day.',
+    phone: '0800 227 233',
   },
   {
     name: '1737, Need to Talk?',
@@ -32,9 +37,20 @@ export const helplines: Helpline[] = [
     who: 'Crisis line for women and children who live with family violence.',
     phone: '0800 733 843',
   },
+  {
+    name: 'Child Matters',
+    who: 'Child abuse prevention charity. Information and advice. This is not a crisis line.',
+    phone: '(07) 838 3370',
+    url: 'https://www.childmatters.org.nz',
+  },
+  {
+    name: 'Victim Support',
+    who: 'Support for people affected by crime and trauma. Free, 24 hours a day.',
+    phone: '0800 842 846',
+  },
 ]
 
 /** "0508 326 459" becomes "tel:0508326459". */
 export function telHref(phone: string): string {
-  return `tel:${phone.replaceAll(' ', '')}`
+  return `tel:${phone.replace(/[^\d+]/g, '')}`
 }

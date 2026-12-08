@@ -1,8 +1,6 @@
 import { FileText, HeartHandshake, Leaf, MapPin, Users } from 'lucide-react'
-import { ExternalLink } from '../../components/ExternalLink'
 import { Koru } from '../../components/Koru'
 import { SectionLink } from '../../components/SectionLink'
-import { links } from '../../links'
 
 const item = 'flex items-center gap-3 lg:px-5 lg:first:pl-0'
 
@@ -17,10 +15,10 @@ export function QuickBar() {
           <MapPin className="h-8 w-8 shrink-0" strokeWidth={1.5} aria-hidden="true" />
           <Label title="Find a March" text="In Your Region" />
         </SectionLink>
-        <ExternalLink href={links.petition} className={item}>
+        <SectionLink hash="petitions" className={item}>
           <FileText className="h-8 w-8 shrink-0" strokeWidth={1.5} aria-hidden="true" />
           <Label title="Petitions" text="Add your voice" />
-        </ExternalLink>
+        </SectionLink>
         <SectionLink hash="get-involved" className={item}>
           <Users className="h-8 w-8 shrink-0" strokeWidth={1.5} aria-hidden="true" />
           <Label title="Get Involved" text="Volunteer & support" />

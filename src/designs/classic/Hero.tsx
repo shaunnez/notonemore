@@ -1,7 +1,5 @@
 import { ArrowRight, CalendarDays, Shirt } from 'lucide-react'
-import { ExternalLink } from '../../components/ExternalLink'
 import { SectionLink } from '../../components/SectionLink'
-import { links } from '../../links'
 import { useSite } from '../../site'
 import { heroHeadline, heroTagline } from '../shared/copy'
 
@@ -25,12 +23,6 @@ export function Hero() {
             >
               Join the March <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </SectionLink>
-            <ExternalLink
-              href={links.petition}
-              className="rounded-md border-2 border-white/80 bg-ink-deep/80 px-6 py-3 hover:bg-ink-deep"
-            >
-              Sign the Petitions
-            </ExternalLink>
           </div>
         </div>
 

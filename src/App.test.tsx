@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { App } from './App'
 import { links } from './links'
+import { localMarches } from './regions'
 
 // jsdom has no canvas, so the test gives the JPEG data.
 vi.mock('./edit/photo', async (importOriginal) => ({
@@ -62,15 +63,27 @@ describe('the home page', () => {
   it('shows the text of the client mockup', () => {
     renderAt('/')
     expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/^We march because we love children/)
-    expect(screen.getByRole('heading', { name: 'No Flags' })).toBeTruthy()
-    expect(within(document.getElementById('why')!).getAllByRole('listitem')).toHaveLength(7)
+    expect(within(document.getElementById('no-flags')!).getAllByRole('listitem')).toHaveLength(3)
+    expect(screen.getByRole('heading', { name: 'No flags' })).toBeTruthy()
+    expect(document.getElementById('why')).toBeNull()
     expect(within(document.getElementById('wants')!).getAllByRole('listitem')).toHaveLength(7)
-    expect(within(document.getElementById('voices')!).getAllByRole('listitem')).toHaveLength(9)
+    expect(within(document.getElementById('voices')!).getAllByRole('listitem')).toHaveLength(6)
   })
 
-  it('has no donate link or button', () => {
+  it('has no donate link, only a button that says the Give a Little page is coming', () => {
     renderAt('/')
-    expect(screen.queryByText(/donate/i)).toBeNull()
+    expect(screen.queryByRole('link', { name: /donate/i })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Donate' }))
+    const donate = within(screen.getByRole('dialog', { name: 'Donate' }))
+    expect(donate.getByText('The Give a Little page for our brave little girl is coming soon.')).toBeTruthy()
+    expect(donate.queryByRole('link')).toBeNull()
+  })
+
+  it('opens the form with the topic of a tile under "Different voices"', () => {
+    renderAt('/')
+    fireEvent.click(within(document.getElementById('voices')!).getByRole('button', { name: 'Volunteer' }))
+    const topic = within(screen.getByRole('dialog', { name: 'Get involved' })).getByLabelText('How do you want to help?')
+    expect((topic as HTMLSelectElement).value).toBe('Volunteer')
   })
 
   it('has a quick exit button', () => {
@@ -139,7 +152,7 @@ describe('the home page', () => {
     )
     vi.spyOn(console, 'error').mockImplementation(() => {})
     renderAt('/')
-    fireEvent.click(screen.getByRole('button', { name: /Become a Sponsor/ }))
+    fireEvent.click(within(document.getElementById('get-involved')!).getByRole('button', { name: /Become a Sponsor/ }))
     const form = within(screen.getByRole('dialog'))
     fireEvent.change(form.getByLabelText('Your name'), { target: { value: 'Aroha' } })
     fireEvent.change(form.getByLabelText('Your email'), { target: { value: 'aroha@example.org' } })
@@ -153,7 +166,7 @@ describe('the home page', () => {
 
   it('opens the share window with links back to this page', () => {
     renderAt('/')
-    fireEvent.click(screen.getByRole('button', { name: /Spread the Word/ }))
+    fireEvent.click(within(document.getElementById('get-involved')!).getByRole('button', { name: /Spread the Word/ }))
     const share = within(screen.getByRole('dialog', { name: 'Spread the word' }))
     const pageUrl = encodeURIComponent(`${window.location.origin}/`)
 
@@ -217,10 +230,10 @@ describe('edit mode', () => {
     const bar = within(screen.getByRole('region', { name: 'Edit mode' }))
     expect((bar.getByRole('button', { name: 'Send changes (0)' }) as HTMLButtonElement).disabled).toBe(true)
 
-    const pillar = screen.getByText('Stronger together')
+    const pillar = screen.getByText(/^We come together as survivors/)
     fireEvent.click(pillar)
     expect(pillar.getAttribute('contenteditable')).toBe('plaintext-only')
-    pillar.textContent = 'Stronger as one'
+    pillar.textContent = 'We come together.'
     fireEvent.focusOut(pillar)
 
     fireEvent.click(await bar.findByRole('button', { name: 'Send changes (1)' }))
@@ -229,7 +242,12 @@ describe('edit mode', () => {
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
       password: 'kiwi',
       page: '/',
-      changes: [{ before: 'Stronger together', after: 'Stronger as one' }],
+      changes: [
+        {
+          before: 'We come together as survivors and members of our communities, united to stand together and demand change.',
+          after: 'We come together.',
+        },
+      ],
     })
   })
 
@@ -262,14 +280,14 @@ describe('edit mode', () => {
     vi.stubGlobal('fetch', fetchMock)
     renderAt('/')
     const bar = within(screen.getByRole('region', { name: 'Edit mode' }))
-    const photo = document.querySelector('img[src="/images/voices-law.jpg"]') as HTMLImageElement
+    const photo = document.querySelector('img[src="/images/pohutukawa.jpg"]') as HTMLImageElement
 
     fireEvent.mouseOver(photo)
-    expect(bar.getByText(/Best size for this photo: 480 x 600 pixels or larger/)).toBeTruthy()
+    expect(bar.getByText(/Best size for this photo: 1600 x 1067 pixels or larger/)).toBeTruthy()
 
     fireEvent.click(photo)
     fireEvent.change(bar.getByLabelText('New photo'), {
-      target: { files: [new File(['photo'], 'gavel.png', { type: 'image/png' })] },
+      target: { files: [new File(['photo'], 'flowers.png', { type: 'image/png' })] },
     })
     expect(await bar.findByText(/The new photo is 480 x 640 pixels and 40 KB\./)).toBeTruthy()
     fireEvent.click(await bar.findByRole('button', { name: 'Send changes (1)' }))
@@ -280,7 +298,7 @@ describe('edit mode', () => {
     expect(fetchMock.mock.calls[0][0]).toBe('/api/edit/photo')
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
       password: 'kiwi',
-      path: '/images/voices-law.jpg',
+      path: '/images/pohutukawa.jpg',
       data: 'SlBFRw==',
     })
     expect(bar.getByRole('button', { name: 'Send changes (0)' })).toBeTruthy()
@@ -295,5 +313,55 @@ describe('edit mode', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Pause editing' }))
     fireEvent.click(screen.getByRole('button', { name: /Partner With Us/ }))
     expect(screen.getByRole('dialog', { name: 'Get involved' })).toBeTruthy()
+  })
+})
+
+describe('petitions, helplines and get involved', () => {
+  it('lists the petitions and links to them from the shortcut bar', () => {
+    renderAt('/')
+    const links = within(document.getElementById('petitions')!).getAllByRole('link', { name: /Read and sign/ })
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      'https://petitions.parliament.nz/22060c9f-d5a1-4999-fe76-08df25138f3f?lang=en',
+      'https://petitions.parliament.nz/d245fb8b-cbc1-491d-cceb-08df087aadbc',
+    ])
+    expect(screen.queryByRole('link', { name: /Sign the Petitions/ })).toBeNull()
+    const shortcuts = within(screen.getByRole('navigation', { name: 'Shortcuts' }))
+    expect(shortcuts.getByRole('link', { name: /Petitions/ }).getAttribute('href')).toBe('/#petitions')
+  })
+
+  it('does not mention Oranga Tamariki or fundraising', () => {
+    renderAt('/')
+    expect(screen.queryByText(/Oranga Tamariki/i)).toBeNull()
+    expect(screen.queryByText(/raise funds/i)).toBeNull()
+  })
+
+  it('lists the new helplines', () => {
+    renderAt('/')
+    const help = within(document.getElementById('get-help')!)
+    for (const name of ['Tika', 'Tautoko Mai', 'Child Matters', 'Victim Support']) {
+      expect(help.getByRole('heading', { name })).toBeTruthy()
+    }
+    expect(help.getByRole('link', { name: /0800 842 846/ }).getAttribute('href')).toBe('tel:0800842846')
+  })
+})
+
+describe('local marches', () => {
+  const realMarches = [...localMarches]
+  afterEach(() => localMarches.splice(0, localMarches.length, ...realMarches))
+
+  it('links each city to its Facebook event', () => {
+    renderAt('/')
+    const chips = within(document.getElementById('local-marches')!).getAllByRole('link', { name: /^(?!Follow)/ })
+    const events = chips.filter((link) => link.getAttribute('href')?.startsWith('https://www.facebook.com/share/'))
+    expect(events).toHaveLength(localMarches.length)
+    expect(within(document.getElementById('local-marches')!).getByRole('link', { name: 'Hamilton' }).getAttribute('href')).toBe(
+      'https://www.facebook.com/share/1ECNmiRThs/',
+    )
+  })
+
+  it('tells the visitor that the marches are coming while the list is empty', () => {
+    localMarches.splice(0)
+    renderAt('/')
+    expect(within(document.getElementById('local-marches')!).getByText(/We add each local march here/)).toBeTruthy()
   })
 })

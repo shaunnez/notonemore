@@ -6,17 +6,18 @@ A React single-page site (Vite, TypeScript, Tailwind CSS 4, React Router). Railw
 
 The client chose one design. The site is one scrolling home page at `/`. The code of the page is in `src/designs/classic/`.
 
-The top part of the home page (hero, kaupapa, the three cards, "Different voices" and the shortcut bar) follows the client mockup.
+The top part of the home page (hero and kaupapa) follows the client mockup. The client then changed the text below it (demands, message, story, petitions).
 
 ## Where content is
 
 | Content | File |
 | --- | --- |
-| Facebook, petition and "her story" links, and the Web3Forms key | `src/links.ts` |
-| March date and meeting point, region pages | `src/regions.ts` |
-| Text of the home page (hero, pillars, No Flags, story, 7 whys, wants, voices, march) | `src/designs/shared/copy.ts` |
-| "Get Involved" cards | `src/designs/shared/getInvolved.ts` |
+| Facebook link, the petitions (title, author, URL) and the Web3Forms key | `src/links.ts` |
+| March date and meeting point, region pages, local marches (city and Facebook event link) | `src/regions.ts` |
+| Text of the home page (hero, pillars, no agendas and flags, wants, message, story, petitions, voices, march) | `src/designs/shared/copy.ts` |
+| "Get Involved" cards and the action tiles under "Different voices" | `src/designs/shared/getInvolved.ts` |
 | "Get Involved" form (opens from a card) | `src/designs/shared/ContactModal.tsx` |
+| "Donate" window | `src/designs/shared/DonateModal.tsx` |
 | "Spread the Word" window and its message | `src/designs/shared/ShareModal.tsx`, `shareIntro` in `copy.ts` |
 | Quick exit button | `src/components/QuickExit.tsx` |
 | Helpline names and phone numbers | `src/designs/shared/helplines.ts` |
@@ -34,7 +35,7 @@ The top part of the home page (hero, kaupapa, the three cards, "Different voices
 - Do not write a quote or a story for a real person. Use only the words that the request supplies.
 - Text in square brackets, for example `[Statistic to come.]`, marks content that the organisers must supply.
 - Use te reo Māori macrons (whānau, pōhutukawa).
-- Do not add a donate button, a donate link or a donate page. The client does not want one.
+- The "Donate" tile opens a window that says the Give a Little page is coming soon. Do not add a donate link, a payment form or a donate page until the client gives the Give a Little URL.
 - Do not use a photo that shows the face of a child.
 - Do not add a dependency for a content change.
 - An issue with the title "Text changes from edit mode" lists pairs of text: the text to find and the new text. Find each text in `src/` (start with `src/designs/shared/copy.ts`) and replace it. A line break in the text to find can be a `<br />` in the code. Change text only.

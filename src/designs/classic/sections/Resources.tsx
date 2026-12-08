@@ -1,4 +1,5 @@
-import { Phone } from 'lucide-react'
+import { Globe, Phone } from 'lucide-react'
+import { ExternalLink } from '../../../components/ExternalLink'
 import { helplines, telHref } from '../../shared/helplines'
 import { SectionHeading } from '../SectionHeading'
 
@@ -18,14 +19,21 @@ export function Resources() {
             and ask for the Police.
           </p>
           <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {helplines.map(({ name, who, phone, text }) => (
+            {helplines.map(({ name, who, phone, text, url }) => (
               <li key={name} className="rounded-lg bg-white p-6 text-ink shadow-sm">
                 <h4 className="font-serif text-2xl font-bold">{name}</h4>
                 <p className="mt-1 text-lg leading-snug">{who}</p>
-                <a href={telHref(phone)} className="mt-3 flex items-center gap-2 text-2xl font-semibold text-crimson">
-                  <Phone className="h-5 w-5" aria-hidden="true" /> {phone}
-                </a>
+                {phone && (
+                  <a href={telHref(phone)} className="mt-3 flex items-center gap-2 text-2xl font-semibold text-crimson">
+                    <Phone className="h-5 w-5" aria-hidden="true" /> {phone}
+                  </a>
+                )}
                 {text && <p className="mt-1 text-lg">Or text {text}</p>}
+                {url && (
+                  <ExternalLink href={url} className="mt-3 flex items-center gap-2 text-xl font-semibold text-crimson underline">
+                    <Globe className="h-5 w-5" aria-hidden="true" /> {url.replace('https://www.', '')}
+                  </ExternalLink>
+                )}
               </li>
             ))}
           </ul>
@@ -43,9 +51,9 @@ export function Resources() {
               .
             </li>
             <li>
-              If the danger is not immediate, call Oranga Tamariki on{' '}
-              <a href="tel:0508326459" className="font-semibold underline">
-                0508 326 459
+              If the danger is not immediate, call Safe to Talk on{' '}
+              <a href="tel:0800044334" className="font-semibold underline">
+                0800 044 334
               </a>
               . The line is open 24 hours a day.
             </li>
