@@ -91,12 +91,6 @@ export function ShareModal({ theme, onClose }: Props) {
           The copy did not work. Select the message above and copy it.
         </p>
       )}
-
-      <p className="mt-5 text-lg">
-        <ExternalLink href={region.facebookUrl} className="underline">
-          Follow our Facebook page
-        </ExternalLink>
-      </p>
     </Modal>
   )
 }

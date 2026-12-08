@@ -152,7 +152,6 @@ export const voicesBlurb =
   'Healing and advocacy go hand in hand. Many of our voices are survivors, parents and whānau who turn their own healing into action. Whatever you bring, whether it is your craft, your story, your time or your skills, you can heal alongside others and speak up for the safety of every child.'
 
 export const voicesCta = {
-  title: 'Do you have something to offer?',
   text: 'Everyone has a place in this movement.',
   button: 'Become a Voice for Change',
 }
@@ -161,8 +160,8 @@ export const marchIntro =
   'Choose your city to open its Facebook event. You will see the meeting point and the start time there.'
 
 export const onTheDay = [
-  'At 10 a.m., we meet in every city around the nation. We connect with one another for 30 minutes.',
-  'At 10:30 a.m., the march starts. It finishes at 11 a.m.',
+  'At 10am, we meet in every city around the nation. We connect with one another for 30 minutes.',
+  'At 10:30am, the march starts. It finishes at 11am.',
   'During the march, we will film a nationwide video in each city. It will show that New Zealand is demanding change.',
   'Wear a white T-shirt.',
   'Bring water, a hat and sunscreen.',

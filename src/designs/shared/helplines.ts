@@ -1,13 +1,15 @@
 // Helplines shown on the home page.
 // Each number and website was checked against the organisation's own website on 9 December 2026.
 // Check them again before launch.
+import { links } from '../../links'
+
 export type Helpline = { name: string; who: string; phone?: string; text?: string; url?: string }
 
 export const helplines: Helpline[] = [
   {
     name: 'Tika',
     who: 'A new way to report sexual harm. Free legal support for adults aged 18 and over.',
-    url: 'https://www.tika.org.nz',
+    url: links.tika,
   },
   {
     name: 'Safe to Talk',

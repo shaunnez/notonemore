@@ -8,7 +8,7 @@ const item = 'flex items-center gap-3 lg:px-5 lg:first:pl-0'
 export function QuickBar() {
   return (
     <nav aria-label="Shortcuts" className="relative overflow-hidden bg-ink text-white">
-      <Koru className="pointer-events-none absolute right-0 bottom-0 h-24 text-[#a9cdc9] opacity-30 xl:h-full xl:opacity-100" />
+      <Koru className="pointer-events-none absolute right-0 bottom-0 h-24 text-[#a9c4dc] opacity-30 xl:h-full xl:opacity-100" />
       <div className="relative mx-auto max-w-[90rem] px-6 py-6 xl:pr-60">
         <div className="grid gap-y-5 sm:grid-cols-2 lg:grid-cols-[repeat(5,auto)] lg:divide-x lg:divide-white/25">
         <SectionLink hash="local-marches" className={item}>

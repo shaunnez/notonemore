@@ -1,5 +1,6 @@
 import { Hero } from './Hero'
 import { QuickBar } from './QuickBar'
+import { SupportBanner } from './SupportBanner'
 import { GetInvolved } from './sections/GetInvolved'
 import { Kaupapa } from './sections/Kaupapa'
 import { March } from './sections/March'
@@ -21,9 +22,10 @@ export function ClassicHome() {
       <Story />
       <Petitions />
       <Voices />
-      <QuickBar />
       <March />
       <GetInvolved />
+      <QuickBar />
+      <SupportBanner />
       <Resources />
     </>
   )

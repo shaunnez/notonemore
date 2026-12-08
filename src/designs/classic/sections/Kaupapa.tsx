@@ -17,8 +17,10 @@ export function Kaupapa() {
             const Icon = pillarIcons[i]
             return (
               <div key={title} className="lg:px-6 lg:first:pl-0 lg:last:pr-0">
-                <Icon className="h-10 w-10" strokeWidth={1.5} aria-hidden="true" />
-                <h3 className="mt-2 font-serif text-2xl font-bold">{title}</h3>
+                <div className="flex items-center gap-3">
+                  <Icon className="h-10 w-10 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                  <h3 className="font-serif text-2xl font-bold">{title}</h3>
+                </div>
                 <p className="mt-2 text-lg leading-snug">{text}</p>
               </div>
             )
