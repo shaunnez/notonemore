@@ -7,7 +7,7 @@ export function Hero() {
   const { region } = useSite()
   return (
     <section className="relative isolate overflow-hidden text-white">
-      <img src="/images/hero-adult-child-beach.jpg" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+      <img src="/images/hero-children-beach.jpg" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
       <div className="absolute inset-0 -z-10 bg-linear-to-r from-ink-deep/90 via-ink-deep/50 to-ink-deep/10" />
 
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 lg:grid-cols-[1fr_auto] lg:items-center lg:py-20">
