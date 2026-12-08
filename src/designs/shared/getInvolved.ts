@@ -1,7 +1,7 @@
-import { Handshake, Heart, Laptop, Megaphone, Send, Sprout, Video, type LucideIcon } from 'lucide-react'
+import { Handshake, HandHelping, Heart, Laptop, MapPin, Megaphone, Send, Sparkles, Sprout, Video, type LucideIcon } from 'lucide-react'
 
-/** What a card opens: the contact form or the share window. */
-export type Action = 'contact' | 'share'
+/** What a card or tile opens: the contact form, the share window or the donate window. */
+export type Action = 'contact' | 'share' | 'donate'
 
 export type InvolveCard = { title: string; text: string; icon: LucideIcon; action: Action }
 
@@ -32,12 +32,6 @@ export const involveCards: InvolveCard[] = [
     action: 'contact',
   },
   {
-    title: 'Help Raise Funds',
-    text: 'Get involved in fundraising or host your own event to support our kaupapa.',
-    icon: Heart,
-    action: 'contact',
-  },
-  {
     title: 'Media & Publicity',
     text: 'Help us share our message with a wider audience through media, coverage and storytelling.',
     icon: Video,
@@ -55,3 +49,15 @@ export const foundingSupporter = {
   title: 'Become a Founding Supporter',
   text: 'Be part of the core group that helps launch, grow and sustain the movement, and leave a lasting legacy for safer children in Aotearoa.',
 }
+
+export type VoiceAction = { title: string; icon: LucideIcon; action: Action }
+
+// The tiles under "Different voices. One purpose.".
+export const voiceActions: VoiceAction[] = [
+  { title: 'Volunteer', icon: HandHelping, action: 'contact' },
+  { title: 'Become a Sponsor', icon: Sprout, action: 'contact' },
+  { title: 'Donate', icon: Heart, action: 'donate' },
+  { title: 'Spread the Word', icon: Send, action: 'share' },
+  { title: 'Support Your Local March', icon: MapPin, action: 'contact' },
+  { title: 'Offer Your Skills', icon: Sparkles, action: 'contact' },
+]

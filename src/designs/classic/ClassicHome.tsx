@@ -3,17 +3,23 @@ import { QuickBar } from './QuickBar'
 import { GetInvolved } from './sections/GetInvolved'
 import { Kaupapa } from './sections/Kaupapa'
 import { March } from './sections/March'
-import { Overview } from './sections/Overview'
+import { Message } from './sections/Message'
+import { Petitions } from './sections/Petitions'
 import { Resources } from './sections/Resources'
+import { Story } from './sections/Story'
 import { Voices } from './sections/Voices'
+import { Wants } from './sections/Wants'
 
-/** The scrolling home page. The top part (hero to quick links) follows the client mockup. */
+/** The scrolling home page. The top part (hero, kaupapa) follows the client mockup. */
 export function ClassicHome() {
   return (
     <>
       <Hero />
       <Kaupapa />
-      <Overview />
+      <Wants />
+      <Message />
+      <Story />
+      <Petitions />
       <Voices />
       <QuickBar />
       <March />

@@ -1,37 +1,44 @@
-import { FlagOff, Handshake, Leaf, ShieldCheck, Users } from 'lucide-react'
-import { noFlags, pillars } from '../../shared/copy'
+import { Cross, FlagOff, Handshake, Landmark, Leaf, ShieldCheck, Users } from 'lucide-react'
+import { pillars, principles } from '../../shared/copy'
 
 // One icon for each pillar, in the order of pillars.
-const icons = [Users, Handshake, ShieldCheck, Leaf]
+const pillarIcons = [Users, Handshake, ShieldCheck, Leaf]
+// One icon for each statement, in the order of principles.
+const principleIcons = [Landmark, Cross, FlagOff]
 
-/** "Our Kaupapa": the four pillars and the "No Flags" statement, under the hero. */
+/** "Our Kaupapa": the four pillars and the three "no agendas, no flags" statements, under the hero. */
 export function Kaupapa() {
   return (
     <section id="kaupapa" className="bg-cream text-ink">
       <h2 className="sr-only">Our Kaupapa</h2>
-      <div className="mx-auto grid max-w-7xl gap-8 px-6 py-8 xl:grid-cols-[auto_1fr] xl:items-center">
-        <div className="grid grid-cols-2 gap-y-6 md:grid-cols-[repeat(4,auto)] md:divide-x md:divide-ink/15">
+      <div className="mx-auto max-w-7xl px-6 py-10">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-ink/15">
           {pillars.map(({ title, text }, i) => {
-            const Icon = icons[i]
+            const Icon = pillarIcons[i]
             return (
-              <div key={title} className="px-3 text-center md:px-5 xl:px-6">
-                <Icon className="mx-auto h-10 w-10" strokeWidth={1.5} aria-hidden="true" />
-                <h3 className="mt-1 font-serif text-2xl font-bold">{title}</h3>
-                <p className="leading-snug md:whitespace-nowrap">{text}</p>
+              <div key={title} className="lg:px-6 lg:first:pl-0 lg:last:pr-0">
+                <Icon className="h-10 w-10" strokeWidth={1.5} aria-hidden="true" />
+                <h3 className="mt-2 font-serif text-2xl font-bold">{title}</h3>
+                <p className="mt-2 text-lg leading-snug">{text}</p>
               </div>
             )
           })}
         </div>
 
-        <div id="no-flags" className="flex gap-4 xl:border-l xl:border-ink/20 xl:pl-8">
-          <FlagOff className="h-12 w-12 shrink-0 text-crimson" strokeWidth={1.5} aria-hidden="true" />
-          <div>
-            <h3 className="font-serif text-3xl leading-none font-bold tracking-wide text-crimson uppercase">
-              {noFlags.title}
-            </h3>
-            <p className="mt-2 text-lg leading-snug">{noFlags.text}</p>
-          </div>
-        </div>
+        <ul id="no-flags" className="mt-10 grid gap-4 border-t border-ink/20 pt-8 md:grid-cols-3">
+          {principles.map(({ title, text }, i) => {
+            const Icon = principleIcons[i]
+            return (
+              <li key={title} className="flex gap-4 rounded-xl bg-white p-5">
+                <Icon className="h-10 w-10 shrink-0 text-crimson" strokeWidth={1.5} aria-hidden="true" />
+                <div>
+                  <h3 className="font-serif text-2xl leading-tight font-bold text-crimson">{title}</h3>
+                  <p className="mt-1 text-lg leading-snug">{text}</p>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
       </div>
     </section>
   )
