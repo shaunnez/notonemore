@@ -16,7 +16,7 @@ export const links = {
 export const petitions: { title: string; by: string; url: string }[] = [
   {
     title: 'No home detention for child sex offenders',
-    by: 'Road to Healing Aotearoa',
+    by: 'The Road to Healing Aotearoa',
     url: 'https://petitions.parliament.nz/22060c9f-d5a1-4999-fe76-08df25138f3f?lang=en',
   },
   {
