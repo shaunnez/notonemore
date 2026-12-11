@@ -21,7 +21,7 @@ export function SupportBanner() {
               <ExternalLink href={links.tika} className="font-bold underline">
                 Tika
               </ExternalLink>
-              .
+              . (18+)
             </p>
             <SectionLink
               hash="get-help"
