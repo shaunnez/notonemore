@@ -41,4 +41,5 @@ export const localMarches: LocalMarch[] = [
   { city: 'Nelson', eventUrl: 'https://www.facebook.com/share/19Mb3GPEyy/' },
   { city: 'Ashburton', eventUrl: 'https://www.facebook.com/share/1EZY3U7jm6/' },
   { city: 'Timaru', eventUrl: 'https://www.facebook.com/share/1A9fz7pFNv/' },
+  { city: 'Dunedin', eventUrl: '' },
 ]
