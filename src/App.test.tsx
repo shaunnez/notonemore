@@ -353,7 +353,7 @@ describe('local marches', () => {
     renderAt('/')
     const chips = within(document.getElementById('local-marches')!).getAllByRole('link', { name: /^(?!Follow)/ })
     const events = chips.filter((link) => link.getAttribute('href')?.startsWith('https://www.facebook.com/share/'))
-    expect(events).toHaveLength(localMarches.length)
+    expect(events).toHaveLength(localMarches.filter((march) => march.eventUrl).length)
     expect(within(document.getElementById('local-marches')!).getByRole('link', { name: 'Hamilton' }).getAttribute('href')).toBe(
       'https://www.facebook.com/share/1ECNmiRThs/',
     )
