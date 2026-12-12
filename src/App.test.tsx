@@ -352,7 +352,7 @@ describe('local marches', () => {
   it('links each city to its Facebook event', () => {
     renderAt('/')
     const chips = within(document.getElementById('local-marches')!).getAllByRole('link', { name: /^(?!Follow)/ })
-    const events = chips.filter((link) => link.getAttribute('href')?.startsWith('https://www.facebook.com/share/'))
+    const events = chips.filter((link) => /^https:\/\/(www\.)?facebook\.com\//.test(link.getAttribute('href') ?? ''))
     expect(events).toHaveLength(localMarches.filter((march) => march.eventUrl).length)
     expect(within(document.getElementById('local-marches')!).getByRole('link', { name: 'Hamilton' }).getAttribute('href')).toBe(
       'https://www.facebook.com/share/1ECNmiRThs/',
