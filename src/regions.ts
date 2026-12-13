@@ -37,6 +37,7 @@ export const localMarches: LocalMarch[] = [
   { city: 'Rotorua', eventUrl: 'https://www.facebook.com/share/191zK4Vck2/' },
   { city: 'Taranaki', eventUrl: 'https://www.facebook.com/share/1MyjbJvgVw/' },
   { city: 'Hawke’s Bay', eventUrl: 'https://www.facebook.com/share/p/19K8BqcgFU/' },
+  { city: 'Foxton', eventUrl: 'https://www.facebook.com/share/18iupMev6q/' },
   { city: 'Wellington', eventUrl: 'https://www.facebook.com/share/1ELVXz2gM7/' },
   { city: 'Nelson', eventUrl: 'https://www.facebook.com/share/19Mb3GPEyy/' },
   { city: 'Ashburton', eventUrl: 'https://www.facebook.com/share/1EZY3U7jm6/' },
