@@ -29,6 +29,7 @@ export type LocalMarch = { city: string; eventUrl: string }
 // Keep the list in rough order from north to south.
 // An empty eventUrl shows the city with a "Link coming soon" state.
 export const localMarches: LocalMarch[] = [
+  { city: 'Bay of Islands Te Tai Tokerau', eventUrl: 'https://www.facebook.com/share/1K7opiunJa/?mibextid=wwXIfr' },
   { city: 'Whangārei', eventUrl: 'https://www.facebook.com/share/1JcQpCu8TU/' },
   { city: 'Auckland', eventUrl: 'https://www.facebook.com/share/1A1HupwAQx/?mibextid=wwXIfr' },
   { city: 'Tauranga', eventUrl: 'https://facebook.com/events/s/not-1-more-tauranga-walk/2115809415761734/' },
@@ -41,6 +42,7 @@ export const localMarches: LocalMarch[] = [
   { city: 'Foxton', eventUrl: 'https://www.facebook.com/share/18iupMev6q/' },
   { city: 'Wellington', eventUrl: 'https://www.facebook.com/share/1ELVXz2gM7/' },
   { city: 'Nelson', eventUrl: 'https://www.facebook.com/share/19Mb3GPEyy/' },
+  { city: 'Christchurch', eventUrl: 'https://www.facebook.com/share/19a7W5cgYy/?mibextid=wwXIfr' },
   { city: 'Ashburton', eventUrl: 'https://www.facebook.com/share/1EZY3U7jm6/' },
   { city: 'Timaru', eventUrl: 'https://www.facebook.com/share/1A9fz7pFNv/' },
   { city: 'Dunedin', eventUrl: 'https://www.facebook.com/share/1EFBGnbMH7/' },
