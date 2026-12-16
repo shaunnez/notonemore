@@ -30,7 +30,7 @@ export type LocalMarch = { city: string; eventUrl: string }
 // An empty eventUrl shows the city with a "Link coming soon" state.
 export const localMarches: LocalMarch[] = [
   { city: 'Whangārei', eventUrl: 'https://www.facebook.com/share/1JcQpCu8TU/' },
-  { city: 'Auckland', eventUrl: 'https://www.facebook.com/share/p/1F1i8mUti8/' },
+  { city: 'Auckland', eventUrl: 'https://www.facebook.com/share/1A1HupwAQx/?mibextid=wwXIfr' },
   { city: 'Tauranga', eventUrl: 'https://facebook.com/events/s/not-1-more-tauranga-walk/2115809415761734/' },
   { city: 'Hamilton', eventUrl: 'https://www.facebook.com/share/1ECNmiRThs/' },
   { city: 'Ōpōtiki', eventUrl: 'https://facebook.com/events/s/not-1-more-opotiki-a-nationwid/1649312703882010/' },
