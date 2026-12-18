@@ -40,7 +40,7 @@ export const helplines: Helpline[] = [
     phone: '0800 733 843',
   },
   {
-    name: '0800 HEY BRO',
+    name: '0800 HEYBRO',
     who: 'Free, confidential, 24/7 support for people concerned they may harm a loved one or whānau member, or who need support to manage their behaviour.',
     phone: '0800 439 276',
     url: 'https://www.hewakatapu.org.nz/services/0800-hey-bro',
