@@ -342,6 +342,7 @@ describe('petitions, helplines and get involved', () => {
       expect(help.getByRole('heading', { name })).toBeTruthy()
     }
     expect(help.getByRole('link', { name: /0800 842 846/ }).getAttribute('href')).toBe('tel:0800842846')
+    expect(help.getByRole('link', { name: /0800 439 276/ }).getAttribute('href')).toBe('tel:0800439276')
   })
 })
 
